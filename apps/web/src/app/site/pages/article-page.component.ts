@@ -142,15 +142,16 @@ export class ArticlePageComponent implements OnInit {
       return;
     }
 
-    const apiArticle = await this.loadFromApi(slug);
-    if (apiArticle) {
-      this.applyArticle(apiArticle);
+    // El contenido del repositorio es la fuente de verdad: la API solo aporta artículos que no están aquí.
+    const local = getBlogPostBySlug(slug);
+    if (local) {
+      this.applyArticle(this.mapLegacyPost(local));
       return;
     }
 
-    const fallback = getBlogPostBySlug(slug);
-    if (fallback) {
-      this.applyArticle(this.mapLegacyPost(fallback));
+    const apiArticle = await this.loadFromApi(slug);
+    if (apiArticle) {
+      this.applyArticle(apiArticle);
       return;
     }
 
