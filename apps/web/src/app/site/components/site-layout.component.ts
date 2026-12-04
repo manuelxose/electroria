@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterModule, RouterOutlet } from "@angular/router";
-import { SITE_WHATSAPP } from "../content/site-content";
+import { SITE_PHONE, SITE_WHATSAPP } from "../content/site-content";
 import { ChatWidgetEmbedComponent } from "./chat-widget-embed.component";
 import { ConsentBannerComponent } from "./consent-banner.component";
 import { SiteFooterComponent } from "./site-footer.component";
@@ -21,37 +21,24 @@ import { SiteHeaderComponent } from "./site-header.component";
   ],
   template: `
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
-    <div class="site-shell">
-      <app-site-header></app-site-header>
+    <app-site-header></app-site-header>
 
-      <main id="main-content" class="site-main">
-        <router-outlet></router-outlet>
-      </main>
+    <main id="main-content">
+      <router-outlet></router-outlet>
+    </main>
 
-      <app-site-footer></app-site-footer>
-      <app-chat-widget-embed></app-chat-widget-embed>
-      <app-consent-banner></app-consent-banner>
+    <app-site-footer></app-site-footer>
+    <app-chat-widget-embed></app-chat-widget-embed>
+    <app-consent-banner></app-consent-banner>
 
-      <div class="floating-bar" aria-label="Acceso rapido a contacto">
-        <div class="floating-bar__copy">
-          <strong>Presupuesto y urgencias</strong>
-          <span>Instalaciones, cuadros y mantenimiento en Galicia</span>
-        </div>
-        <div class="floating-bar__actions">
-          <a class="button button-ghost" href="tel:+34682047802">682 04 78 02</a>
-          <a
-            class="button button-whatsapp"
-            [href]="whatsapp"
-            target="_blank"
-            rel="noopener"
-            aria-label="Contactar por WhatsApp"
-          >WhatsApp</a>
-          <a class="button button-primary" routerLink="/contacto">Solicitar presupuesto</a>
-        </div>
-      </div>
-    </div>
+    <nav class="quick-bar" aria-label="Contacto rápido">
+      <a class="btn btn--line" [href]="'tel:' + phone">Llamar</a>
+      <a class="btn btn--wa" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn--primary" routerLink="/contacto">Presupuesto</a>
+    </nav>
   `,
 })
 export class SiteLayoutComponent {
   readonly whatsapp = SITE_WHATSAPP;
+  readonly phone = SITE_PHONE;
 }

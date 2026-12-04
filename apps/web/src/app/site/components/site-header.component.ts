@@ -1,3 +1,4 @@
+import { LogoMarkComponent } from "./logo-mark.component";
 import { CommonModule, DOCUMENT, isPlatformBrowser } from "@angular/common";
 import {
   Component,
@@ -25,12 +26,11 @@ import {
 @Component({
   selector: "app-site-header",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, LogoMarkComponent],
   templateUrl: "./site-header.component.html",
-  styleUrls: ["./site-header.component.css"],
 })
 export class SiteHeaderComponent implements OnDestroy {
-  private static readonly INLINE_NAV_BREAKPOINT = 1440;
+  private static readonly INLINE_NAV_BREAKPOINT = 1100;
 
   @ViewChild("menuButton")
   private readonly menuButton?: ElementRef<HTMLButtonElement>;
@@ -123,7 +123,7 @@ export class SiteHeaderComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     if (this.isBrowser) {
-      this.document.body.classList.remove("site-menu-open");
+      this.document.body.classList.remove("menu-open");
     }
   }
 
@@ -132,6 +132,6 @@ export class SiteHeaderComponent implements OnDestroy {
       return;
     }
 
-    this.document.body.classList.toggle("site-menu-open", this.menuOpen);
+    this.document.body.classList.toggle("menu-open", this.menuOpen);
   }
 }

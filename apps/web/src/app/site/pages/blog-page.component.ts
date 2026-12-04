@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, Inject, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
@@ -7,6 +8,7 @@ import {
   BlogRepository,
 } from "src/app/domain/repositories/blog.repository";
 import {
+  blogCategories,
   blogListIntro,
   buildBreadcrumbItems,
   legacyBlogPosts,
@@ -27,41 +29,38 @@ type BlogCardView = {
 @Component({
   selector: "app-blog-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent],
   template: `
-    <section class="page-hero section">
-      <div class="site-container page-hero__inner">
-        <span class="eyebrow">Blog</span>
+    <app-breadcrumbs [items]="[{ label: 'Blog' }]"></app-breadcrumbs>
+
+    <section class="page-hero">
+      <div class="wrap page-hero__copy">
+        <p class="kicker">Blog</p>
         <h1>{{ title }}</h1>
         <p class="lead">{{ description }}</p>
+        <div class="chips">
+          <a *ngFor="let category of categories" [routerLink]="'/blog/categoria/' + category.slug">
+            {{ category.label }}
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section" *ngIf="loadError">
-      <div class="site-container">
-        <div class="alert alert-error">{{ loadError }}</div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="site-container card-grid card-grid--three">
-        <article class="surface-card article-card" *ngFor="let post of posts">
-          <figure class="article-card__image" *ngIf="post.image">
-            <img
-              [src]="post.image"
-              [alt]="post.title"
-              width="1280"
-              height="720"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
-          <span class="chip chip-soft">{{ post.category }}</span>
-          <h2>{{ post.title }}</h2>
-          <p>{{ post.summary }}</p>
-          <div class="article-meta">{{ post.readingTimeLabel }} · {{ formatDate(post.publishedAt) }}</div>
-          <a class="text-link" [routerLink]="post.path">Leer artículo</a>
-        </article>
+    <section class="section" style="padding-top: 0">
+      <div class="wrap">
+        <div class="alert alert--bad" role="alert" *ngIf="loadError" style="margin-bottom: 24px">
+          <p>{{ loadError }}</p>
+        </div>
+        <div class="post-grid">
+          <article class="post" *ngFor="let post of posts">
+            <a class="post__img" *ngIf="post.image" [routerLink]="post.path" tabindex="-1" aria-hidden="true">
+              <img [src]="post.image" [alt]="post.title" width="1280" height="720" loading="lazy" decoding="async">
+            </a>
+            <p class="meta">{{ post.category }} · {{ post.readingTimeLabel }} · {{ formatDate(post.publishedAt) }}</p>
+            <h2><a [routerLink]="post.path">{{ post.title }}</a></h2>
+            <p>{{ post.summary }}</p>
+          </article>
+        </div>
       </div>
     </section>
   `,
@@ -69,6 +68,7 @@ type BlogCardView = {
 export class BlogPageComponent implements OnInit {
   title = blogListIntro.title;
   description = blogListIntro.description;
+  categories = blogCategories;
   posts: BlogCardView[] = legacyBlogPosts.map((post) => ({
     slug: post.slug,
     title: post.title,
@@ -88,7 +88,7 @@ export class BlogPageComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.seo.update({
-      title: "Blog técnico y comercial sobre instalaciones eléctricas",
+      title: "Blog de instalaciones y cuadros eléctricos",
       description:
         "Artículos de Electroria sobre instalaciones eléctricas, cuadros, normativa y mantenimiento para vivienda, comercio e industria en Galicia.",
       path: "/blog",
@@ -138,8 +138,7 @@ export class BlogPageComponent implements OnInit {
         right.publishedAt.localeCompare(left.publishedAt)
       );
     } catch {
-      this.loadError =
-        "No se ha podido cargar el contenido dinámico del blog. Mostramos el contenido migrado principal.";
+      // Sin API se muestran los artículos incluidos en la web; no es un error para el visitante.
     }
   }
 

@@ -22,6 +22,7 @@
     "start:api": "npm run -w apps/api start",
     "migrate:api": "npm run -w apps/api migrate",
     "seed:blog": "npm run -w apps/api seed:blog",
-    "build": "npm run build:types && npm run build:web && npm run build:api"
+    "check:local-seo": "node scripts/check-local-seo.mjs",
+    "build": "npm run check:local-seo && npm run build:types && npm run build:web && npm run build:api"
   }
 }

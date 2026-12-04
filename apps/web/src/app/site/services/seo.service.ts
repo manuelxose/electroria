@@ -5,7 +5,6 @@ import {
   SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
-  SITE_REGION,
   SITE_TAGLINE,
   SITE_URL,
 } from "../content/site-content";
@@ -34,17 +33,21 @@ export class SeoService {
   ) {}
 
   update(config: SeoConfig): void {
-    const pageTitle = `${config.title} | ${SITE_NAME}`;
+    const pageTitle = config.title.includes(SITE_NAME)
+      ? config.title
+      : `${config.title} | ${SITE_NAME}`;
     const canonicalUrl = `${SITE_URL}${config.path === "/" ? "" : config.path}`;
 
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: "description", content: config.description });
     this.meta.updateTag({
       name: "robots",
-      content: config.noIndex ? "noindex, nofollow" : "index, follow",
+      content: config.noIndex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1",
     });
     this.meta.updateTag({ name: "author", content: SITE_NAME });
-    this.meta.updateTag({ name: "theme-color", content: "#101a2e" });
+    this.meta.updateTag({ name: "theme-color", content: "#fcfbf8" });
     this.meta.updateTag({ name: "application-name", content: SITE_NAME });
     this.meta.updateTag({ property: "og:title", content: pageTitle });
     this.meta.updateTag({
@@ -59,9 +62,13 @@ export class SeoService {
     this.meta.updateTag({ property: "og:site_name", content: SITE_NAME });
     this.meta.updateTag({ property: "og:locale", content: "es_ES" });
 
-    const image = config.image ?? `${SITE_URL}/assets/images/og-default.png`;
+    const image = config.image ?? `${SITE_URL}/assets/images/og-default.jpg`;
     this.meta.updateTag({ property: "og:image", content: image });
     this.meta.updateTag({ property: "og:image:alt", content: config.title });
+    if (!config.image) {
+      this.meta.updateTag({ property: "og:image:width", content: "1200" });
+      this.meta.updateTag({ property: "og:image:height", content: "630" });
+    }
     this.meta.updateTag({ name: "twitter:card", content: "summary_large_image" });
     this.meta.updateTag({ name: "twitter:image", content: image });
 
@@ -89,6 +96,7 @@ export class SeoService {
 
     const schemas = [
       this.createOrganizationSchema(),
+      this.createWebSiteSchema(),
       this.createWebPageSchema(pageTitle, config.description, canonicalUrl),
       ...(config.schemas ?? []),
     ];
@@ -130,7 +138,8 @@ export class SeoService {
   createServiceSchema(
     name: string,
     description: string,
-    path: string
+    path: string,
+    city?: string
   ): Record<string, unknown> {
     return {
       "@context": "https://schema.org",
@@ -138,15 +147,13 @@ export class SeoService {
       serviceType: name,
       name,
       description,
-      areaServed: {
-        "@type": "Country",
-        name: "España",
-      },
-      provider: {
-        "@type": "ProfessionalService",
-        name: SITE_NAME,
-        url: SITE_URL,
-      },
+      areaServed: city
+        ? [{ "@type": "City", name: city }]
+        : [
+            { "@type": "City", name: "Vigo" },
+            { "@type": "AdministrativeArea", name: "Galicia" },
+          ],
+      provider: { "@id": `${SITE_URL}/#business` },
       url: `${SITE_URL}${path === "/" ? "" : path}`,
     };
   }
@@ -171,10 +178,7 @@ export class SeoService {
         "@type": "Organization",
         name: SITE_NAME,
       },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-      },
+      publisher: { "@id": `${SITE_URL}/#business` },
       mainEntityOfPage: `${SITE_URL}${path === "/" ? "" : path}`,
     };
   }
@@ -182,13 +186,19 @@ export class SeoService {
   private createOrganizationSchema(): Record<string, unknown> {
     return {
       "@context": "https://schema.org",
-      "@type": "Electrician",
+      "@type": ["Electrician", "LocalBusiness"],
+      "@id": `${SITE_URL}/#business`,
       name: SITE_NAME,
       description: SITE_TAGLINE,
       url: SITE_URL,
+      image: `${SITE_URL}/assets/images/og-default.jpg`,
       email: SITE_EMAIL,
       telephone: SITE_PHONE,
-      areaServed: SITE_REGION,
+      priceRange: "€€",
+      areaServed: [
+        { "@type": "City", name: "Vigo" },
+        { "@type": "AdministrativeArea", name: "Galicia" },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "Calle Alfonso XIII, 15",
@@ -197,6 +207,38 @@ export class SeoService {
         postalCode: "36204",
         addressCountry: "ES",
       },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: SITE_PHONE,
+        contactType: "customer service",
+        availableLanguage: ["es", "gl"],
+      },
+    };
+  }
+
+  private createWebSiteSchema(): Record<string, unknown> {
+    return {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "es",
+      publisher: { "@id": `${SITE_URL}/#business` },
     };
   }
 

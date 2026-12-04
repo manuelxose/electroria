@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { RouterModule } from "@angular/router";
@@ -18,46 +19,75 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-contact-page",
   standalone: true,
-  imports: [CommonModule, RouterModule, ContactFormComponent],
+  imports: [CommonModule, RouterModule, ContactFormComponent, BreadcrumbsComponent],
   template: `
-    <section class="page-hero section">
-      <div class="site-container page-hero__split">
-        <div>
-          <span class="eyebrow">Contacto</span>
-          <h1>Presupuesto, revisión técnica o incidencia eléctrica.</h1>
+    <app-breadcrumbs [items]="[{ label: 'Contacto' }]"></app-breadcrumbs>
+
+    <section class="page-hero">
+      <div class="wrap page-hero__grid page-hero__grid--media">
+        <div class="page-hero__copy">
+          <p class="kicker">Contacto</p>
+          <h1>Presupuesto, revisión técnica o urgencia eléctrica</h1>
           <p class="lead">
-            Si necesitas una instalación nueva, una reforma, mantenimiento o
-            una respuesta urgente, aquí tienes el canal directo de Electroria.
+            Cuéntanos qué necesitas: una instalación nueva, una reforma, mantenimiento o una
+            avería. Si no puede esperar, llama.
           </p>
+          <div class="actions">
+            <a class="btn btn--primary" [href]="'tel:' + phone">Llamar al {{ phoneLabel }}</a>
+            <a class="btn btn--wa" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
         </div>
 
-        <aside class="surface-card">
-          <span class="panel-label">Datos de contacto</span>
-          <ul class="plain-list">
-            <li>{{ address }}</li>
-            <li><a [href]="'tel:' + phone">{{ phoneLabel }}</a></li>
-            <li><a [href]="'tel:' + phoneAlt">{{ phoneAltLabel }}</a></li>
-            <li>
-              <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-            </li>
-            <li><a [href]="'mailto:' + email">{{ email }}</a></li>
-          </ul>
-        </aside>
+        <div class="panel">
+          <h2>Datos de contacto</h2>
+          <address class="contact-list" style="font-style: normal">
+            <p>{{ address }}</p>
+            <p><a [href]="'tel:' + phone">{{ phoneLabel }}</a></p>
+            <p><a [href]="'tel:' + phoneAlt">{{ phoneAltLabel }}</a></p>
+            <p><a [href]="'mailto:' + email">{{ email }}</a></p>
+          </address>
+        </div>
       </div>
     </section>
 
-    <app-contact-form></app-contact-form>
+    <section class="section section--tint" id="formulario">
+      <div class="wrap form-grid">
+        <div class="stack-lg">
+          <div class="sec-head" style="margin-bottom: 0">
+            <p class="kicker">Formulario</p>
+            <h2>Cuéntanos qué necesitas</h2>
+          </div>
+          <div class="form-points">
+            <div>
+              <strong>Respuesta en menos de 24 horas laborables</strong>
+              <p>Las solicitudes comerciales se contestan con una siguiente acción concreta.</p>
+            </div>
+            <div>
+              <strong>Alcance claro antes de presupuestar</strong>
+              <p>Si falta información o el trabajo no encaja, te lo decimos.</p>
+            </div>
+            <div>
+              <strong>Urgencias y proyectos planificados</strong>
+              <p>Valoramos desde una avería crítica hasta una instalación completa.</p>
+            </div>
+          </div>
+        </div>
+        <app-contact-form variant="full"></app-contact-form>
+      </div>
+    </section>
 
     <section class="section">
-      <div class="site-container section-head">
-        <span class="eyebrow">FAQ</span>
-        <h2>Preguntas frecuentes antes de contactar.</h2>
-      </div>
-      <div class="site-container faq-list">
-        <details class="faq-item" *ngFor="let item of faqs">
-          <summary>{{ item.question }}</summary>
-          <p>{{ item.answer }}</p>
-        </details>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Antes de contactar</h2>
+        </div>
+        <div class="faq">
+          <details *ngFor="let item of faqs">
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        </div>
       </div>
     </section>
   `,

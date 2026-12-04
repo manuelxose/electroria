@@ -10,31 +10,23 @@ import { AnalyticsService } from "../services/analytics.service";
   template: `
     <aside
       *ngIf="visible"
-      class="consent-banner"
+      class="consent"
       role="region"
-      aria-label="Configuración de cookies y medición"
+      aria-label="Cookies y medición"
     >
       <p>
-        Usamos medición anónima de visitas para mejorar el sitio.
-        Las cookies analíticas solo se cargan si aceptas.
+        Medimos las visitas de forma anónima para mejorar la web. Las cookies
+        analíticas solo se cargan si aceptas.
       </p>
-      <div class="consent-banner__actions">
-        <button
-          class="button button-primary consent-banner__button"
-          type="button"
-          (click)="decide('granted')"
-        >
+      <div class="consent__actions">
+        <button class="btn btn--dark btn--sm" type="button" (click)="decide('granted')">
           Aceptar
         </button>
-        <button
-          class="button button-ghost consent-banner__button"
-          type="button"
-          (click)="decide('denied')"
-        >
-          Solo necesarias
+        <button class="btn btn--line btn--sm" type="button" (click)="decide('denied')">
+          Solo las necesarias
         </button>
       </div>
-      <a class="consent-banner__link" routerLink="/cookies">Política de cookies</a>
+      <a routerLink="/cookies">Política de cookies</a>
     </aside>
   `,
 })

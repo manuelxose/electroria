@@ -1,4 +1,7 @@
 import rawLegacyBlogPosts from "./generated/legacy-blog-posts.json";
+import { editorialArticles } from "./articles";
+import { extendLegacyHtml } from "./articles/legacy-extensions";
+import { localLandings } from "./local-landings";
 
 export type ContentOrigin =
   | "existing"
@@ -216,8 +219,8 @@ export const trustMetrics: MetricEntry[] = [
     detail: "Atención directa en Vigo y área metropolitana, con proyectos programados en toda Galicia.",
   },
   {
-    value: "100%",
-    label: "cierre documental",
+    value: "Etiquetado",
+    label: "y documentado",
     detail: "Cuadros etiquetados, esquemas y documentación preparada en cada intervención.",
   },
 ];
@@ -648,12 +651,12 @@ export const services: ServiceEntry[] = [
 export const serviceCards = services;
 
 export const serviceImages: Record<string, string> = {
-  "instalaciones-electricas": "/assets/images/service-instalaciones.png",
-  "cuadros-electricos": "/assets/images/service-cuadros.png",
-  "mantenimiento-preventivo": "/assets/images/service-mantenimiento.png",
-  "automatizacion-industrial": "/assets/images/service-automatizacion.png",
-  "eficiencia-energetica": "/assets/images/service-eficiencia.png",
-  "emergencias-24-7": "/assets/images/service-emergencias.png",
+  "instalaciones-electricas": "/assets/images/service-instalaciones.webp",
+  "cuadros-electricos": "/assets/images/service-cuadros.webp",
+  "mantenimiento-preventivo": "/assets/images/service-mantenimiento.webp",
+  "automatizacion-industrial": "/assets/images/service-automatizacion.webp",
+  "eficiencia-energetica": "/assets/images/service-eficiencia.webp",
+  "emergencias-24-7": "/assets/images/service-emergencias.webp",
 };
 
 export function getServiceImage(slug: string): string | undefined {
@@ -722,6 +725,8 @@ export interface LocalityEntry {
   eyebrow: string;
   title: string;
   intro: string;
+  /** Contexto local redactado con datos generales; validar con el negocio. */
+  context?: string[];
   seo: SeoEntry;
   highlights: string[];
   servicesCovered: string[];
@@ -737,6 +742,10 @@ export const localities: LocalityEntry[] = [
     title: "Instalaciones eléctricas en Vigo con base operativa local.",
     intro:
       "Electroria opera desde Vigo (Calle Alfonso XIII, 15) con cobertura prioritaria en la ciudad y su área metropolitana para instalaciones, cuadros, mantenimiento y urgencias eléctricas.",
+    context: [
+      "Vigo es la ciudad más poblada de Galicia y combina bloques residenciales de varias décadas, un centro comercial y hostelero muy activo y un tejido industrial ligado al puerto, la automoción y la industria naval. Esa mezcla genera encargos muy distintos: reformas de pisos, locales que abren o cambian de actividad, comunidades y naves.",
+      "El clima atlántico, con humedad y lluvia frecuentes, y la cercanía al mar influyen en la elección de materiales: en garajes, exteriores y zonas costeras usamos envolventes y mecanismos con la protección adecuada para que la instalación no se degrade.",
+    ],
     seo: {
       title: "Electricista en Vigo | Instalaciones eléctricas",
       description:
@@ -776,8 +785,12 @@ export const localities: LocalityEntry[] = [
     title: "Instalaciones y cuadros eléctricos en Pontevedra.",
     intro:
       "Cobertura programada en Pontevedra y su entorno para instalaciones completas, cuadros a medida, mantenimiento preventivo y proyectos definidos.",
+    context: [
+      "Pontevedra es la capital de la provincia: un casco histórico peatonal con edificios antiguos, una zona de servicios, comercio y oficinas, y vivienda unifamiliar repartida por el municipio. Cada entorno condiciona el recorrido de canalizaciones, los accesos y los horarios de obra.",
+      "Trabajamos aquí con actuaciones programadas desde Vigo: visita previa, alcance cerrado y fecha acordada, de modo que la obra se adapta a la actividad del inmueble.",
+    ],
     seo: {
-      title: "Electricista en Pontevedra | Instalaciones eléctricas",
+      title: "Electricista en Pontevedra | Instalaciones",
       description:
         "Instalaciones eléctricas, cuadros a medida y mantenimiento en Pontevedra con actuaciones programadas y presupuesto cerrado.",
       path: "/zonas/pontevedra",
@@ -815,8 +828,12 @@ export const localities: LocalityEntry[] = [
     title: "Servicios eléctricos en Redondela.",
     intro:
       "Electroria cubre Redondela dentro del área metropolitana de Vigo para instalaciones, cuadros, mantenimiento y urgencias eléctricas.",
+    context: [
+      "Redondela se extiende por la ría de Vigo con núcleos costeros como Cesantes o Arcade y muchas viviendas unifamiliares y segundas residencias. Es un entorno donde la humedad y el ambiente salino afectan a cuadros, cajas y mecanismos exteriores.",
+      "Al estar dentro del área metropolitana de Vigo, podemos atender tanto obras programadas como urgencias, priorizadas por criticidad.",
+    ],
     seo: {
-      title: "Electricista en Redondela | Instalaciones eléctricas",
+      title: "Electricista en Redondela | Instalaciones",
       description:
         "Instalaciones eléctricas, cuadros a medida y mantenimiento en Redondela con cobertura desde el área metropolitana de Vigo.",
       path: "/zonas/redondela",
@@ -854,6 +871,10 @@ export const localities: LocalityEntry[] = [
     title: "Servicios eléctricos en Mos.",
     intro:
       "Cobertura en Mos para instalaciones eléctricas, cuadros, mantenimiento preventivo y respuesta ante incidencias.",
+    context: [
+      "Mos es un municipio residencial y empresarial del área metropolitana, bien comunicado con Vigo y O Porriño. Predominan las viviendas de construcción relativamente reciente y las pequeñas empresas y talleres.",
+      "Por eso los encargos habituales son revisiones y ampliaciones de cuadros, adecuación de instalaciones de local y mantenimiento de pequeñas naves.",
+    ],
     seo: {
       title: "Electricista en Mos | Instalaciones eléctricas",
       description:
@@ -892,8 +913,12 @@ export const localities: LocalityEntry[] = [
     title: "Servicios eléctricos en Nigrán.",
     intro:
       "Cobertura en Nigrán para instalaciones, cuadros, mantenimiento y urgencias con respuesta desde Vigo.",
+    context: [
+      "Nigrán combina núcleos como Panxón y la zona de Praia América, con mucha vivienda unifamiliar, segunda residencia y hostelería estacional, con un entorno costero donde la sal y la humedad aceleran el desgaste de la instalación.",
+      "En viviendas de uso temporal y negocios de temporada, la revisión previa a la apertura o al verano evita averías cuando más se necesita el suministro.",
+    ],
     seo: {
-      title: "Electricista en Nigrán | Instalaciones eléctricas",
+      title: "Electricista en Nigrán | Instalaciones",
       description:
         "Instalaciones eléctricas, cuadros a medida y mantenimiento en Nigrán con cobertura desde el área metropolitana de Vigo.",
       path: "/zonas/nigran",
@@ -930,8 +955,12 @@ export const localities: LocalityEntry[] = [
     title: "Servicios eléctricos en Gondomar.",
     intro:
       "Cobertura en Gondomar para instalaciones eléctricas, cuadros y mantenimiento con respuesta desde el área metropolitana.",
+    context: [
+      "Gondomar, en la comarca de Vigo, tiene núcleos dispersos, vivienda unifamiliar y un entorno más rural, donde las acometidas, las líneas y las tomas de tierra merecen una revisión cuidadosa.",
+      "Atendemos desde reformas y cuadros en vivienda hasta mantenimiento de pequeños negocios, con visita previa para dimensionar bien cada trabajo.",
+    ],
     seo: {
-      title: "Electricista en Gondomar | Instalaciones eléctricas",
+      title: "Electricista en Gondomar | Instalaciones",
       description:
         "Instalaciones eléctricas, cuadros a medida y mantenimiento en Gondomar con cobertura desde Vigo.",
       path: "/zonas/gondomar",
@@ -968,8 +997,12 @@ export const localities: LocalityEntry[] = [
     title: "Servicios eléctricos en Porriño.",
     intro:
       "Cobertura en Porriño para instalaciones eléctricas, cuadros, mantenimiento y automatización en entornos industriales y comerciales.",
+    context: [
+      "O Porriño concentra una importante actividad industrial y logística, con grandes naves y el polígono de A Granxa, además de su tradición ligada al granito. Es un entorno donde pesan los cuadros de maniobra, la potencia y la continuidad de la producción.",
+      "Por ello, además de vivienda y comercio, trabajamos aquí instalaciones industriales y automatización, con atención a la seguridad y a la documentación.",
+    ],
     seo: {
-      title: "Electricista en Porriño | Instalaciones eléctricas",
+      title: "Electricista en Porriño | Instalaciones",
       description:
         "Instalaciones eléctricas, cuadros a medida, mantenimiento y automatización en Porriño con enfoque industrial y comercial.",
       path: "/zonas/porrino",
@@ -1000,6 +1033,234 @@ export const localities: LocalityEntry[] = [
     ],
     origin: "existing",
   },
+  {
+    slug: "a-coruna",
+    name: "A Coruña",
+    eyebrow: "Cobertura · A Coruña",
+    title: "Electricista en A Coruña: reformas, cuadros y mantenimiento.",
+    intro: "Trabajos programados en A Coruña para comunidades de vecinos, oficinas, comercios y viviendas: instalaciones, cuadros, mantenimiento preventivo y revisiones.",
+    context: [
+      "A Coruña es la ciudad gallega con más densidad de población: mucho edificio en altura sobre una península estrecha, con bloques del Ensanche, Monte Alto o Os Mallos conviviendo con barrios más recientes. Eso significa muchas comunidades de vecinos y mucha instalación compartida, con derivaciones y cuadros de servicios generales que envejecen sin que nadie los mire.",
+      "La cercanía al mar añade humedad y salitre en cuartos de contadores, garajes y cuadros de azotea. Por eso en A Coruña priorizamos el mantenimiento preventivo y la revisión de cuadros en zonas comunes, además de reformas de pisos y locales comerciales.",
+      "Atendemos A Coruña como trabajo programado, con visitas agrupadas y calendario pactado. Para urgencias, llámanos y te decimos con franqueza qué plazo podemos ofrecer desde Vigo.",
+    ],
+    seo: {
+      title: "Electricista en A Coruña | Instalaciones",
+      description: "Electricista en A Coruña: mantenimiento, cuadros e instalaciones para comunidades, oficinas y comercios. Trabajos programados con presupuesto claro.",
+      path: "/zonas/a-coruna",
+      keywords: [
+        "electricista a coruña",
+        "mantenimiento electrico a coruña",
+        "instalaciones electricas a coruña",
+      ],
+    },
+    highlights: [
+      "Comunidades, oficinas y comercios",
+      "Mantenimiento con calendario pactado",
+      "Trabajo programado, no urgencias",
+    ],
+    servicesCovered: [
+      "instalaciones-electricas",
+      "cuadros-electricos",
+      "mantenimiento-preventivo",
+    ],
+    faqs: [
+      { question: "¿Trabajáis en A Coruña de forma habitual?", answer: "Atendemos A Coruña como trabajo programado: reformas, cuadros y contratos de mantenimiento con visitas agrupadas. No es nuestra zona de respuesta inmediata." },
+      { question: "¿Pueden revisar el cuadro de servicios generales de mi comunidad?", answer: "Sí. Revisamos el cuadro, las protecciones y el estado de las conexiones, y entregamos un informe con lo urgente separado de lo recomendable." },
+      { question: "¿Cómo pido presupuesto desde A Coruña?", answer: "Con el formulario o por teléfono. Con unas fotos del cuadro y una descripción del trabajo podemos darte una estimación antes de desplazarnos." },
+    ],
+    origin: "proposed",
+  },
+  {
+    slug: "ourense",
+    name: "Ourense",
+    eyebrow: "Cobertura · Ourense",
+    title: "Electricista en Ourense: instalaciones y mantenimiento.",
+    intro: "Instalaciones eléctricas, cuadros y mantenimiento en Ourense para vivienda, comercio y pequeña industria, con trabajos planificados y presupuesto previo.",
+    context: [
+      "Ourense es una ciudad de interior con un clima continental poco habitual en Galicia: veranos muy calurosos e inviernos fríos. Eso se nota en la instalación eléctrica, con picos de consumo por climatización en verano y por calefacción eléctrica en invierno que muchas viviendas antiguas no fueron diseñadas para soportar.",
+      "El casco histórico y el entorno del Miño combinan edificios antiguos con zonas de crecimiento más recientes. Los encargos habituales son actualizar potencia y protecciones en viviendas, preparar locales para nuevos usos y revisar instalaciones de pequeñas empresas.",
+      "Trabajamos Ourense con proyectos programados: se acuerda el alcance, se agrupan las visitas y se entrega la documentación de la obra.",
+    ],
+    seo: {
+      title: "Electricista en Ourense | Instalaciones",
+      description: "Electricista en Ourense: reformas, cuadros y mantenimiento para viviendas y negocios, con picos de climatización en mente. Presupuesto sin compromiso.",
+      path: "/zonas/ourense",
+      keywords: [
+        "electricista ourense",
+        "instalaciones electricas ourense",
+        "reforma electrica ourense",
+      ],
+    },
+    highlights: [
+      "Climatización y calefacción eléctrica",
+      "Casco histórico y vivienda antigua",
+      "Proyectos programados",
+    ],
+    servicesCovered: [
+      "instalaciones-electricas",
+      "cuadros-electricos",
+      "eficiencia-energetica",
+    ],
+    faqs: [
+      { question: "¿Cubrís Ourense?", answer: "Sí, con trabajos programados. Concretamos alcance y fechas contigo y agrupamos visitas para que el desplazamiento no encarezca el presupuesto." },
+      { question: "¿Por qué importa la potencia contratada en Ourense?", answer: "Porque en verano e invierno coinciden climatización y calefacción eléctrica con el resto de consumos. Una instalación justa de potencia o de protecciones acaba disparando el diferencial." },
+      { question: "¿Podéis revisar una vivienda antes de comprarla o alquilarla?", answer: "Sí. Revisamos cuadro, circuitos y toma de tierra, y te decimos qué hay que corregir y cuánto aproximadamente costaría." },
+    ],
+    origin: "proposed",
+  },
+  {
+    slug: "ferrol",
+    name: "Ferrol",
+    eyebrow: "Cobertura · Ferrol",
+    title: "Electricista en Ferrol: cuadros e instalaciones.",
+    intro: "Cuadros eléctricos, instalaciones y mantenimiento en Ferrol y su entorno para talleres, naves, comercios y viviendas, con trabajo planificado.",
+    context: [
+      "Ferrol es una ciudad de tradición naval e industrial, con barrios como Ferrol Vello, Esteiro, Canido o A Magdalena y un tejido de talleres, pequeñas empresas y actividad auxiliar. Esa mezcla de vivienda urbana y actividad industrial ligera hace que convivan dos tipos de demanda eléctrica muy distintos.",
+      "En vivienda y comercio se repiten las reformas y la adecuación de potencia. En talleres y naves pesa más el cuadro: protecciones dimensionadas a la maquinaria, selectividad y orden para poder mantenerlo con seguridad.",
+      "Trabajamos Ferrol por proyectos programados. Si necesitas un cuadro nuevo o ordenar uno existente, lo planificamos en fases para no parar tu actividad más de lo imprescindible.",
+    ],
+    seo: {
+      title: "Electricista en Ferrol | Instalaciones",
+      description: "Electricista en Ferrol: cuadros eléctricos, instalaciones y mantenimiento para talleres, naves y viviendas. Trabajo planificado y documentado.",
+      path: "/zonas/ferrol",
+      keywords: [
+        "electricista ferrol",
+        "cuadros electricos ferrol",
+        "instalaciones electricas ferrol",
+      ],
+    },
+    highlights: [
+      "Talleres, naves y vivienda",
+      "Cuadros dimensionados a la maquinaria",
+      "Trabajo por fases",
+    ],
+    servicesCovered: [
+      "cuadros-electricos",
+      "instalaciones-electricas",
+      "mantenimiento-preventivo",
+    ],
+    faqs: [
+      { question: "¿Trabajáis en Ferrol?", answer: "Sí, con proyectos programados. Para urgencias te indicamos con claridad el plazo realista antes de comprometernos." },
+      { question: "¿Hacéis cuadros para maquinaria de taller?", answer: "Sí. Diseñamos el cuadro a partir de la potencia y el tipo de maquinaria, con protecciones adecuadas y esquema para mantenerlo." },
+      { question: "¿Se puede trabajar sin parar la actividad?", answer: "Normalmente sí, planificando la obra en fases y los cortes de suministro en horarios pactados." },
+    ],
+    origin: "proposed",
+  },
+  {
+    slug: "santiago-de-compostela",
+    name: "Santiago de Compostela",
+    eyebrow: "Cobertura · Santiago de Compostela",
+    title: "Electricista en Santiago de Compostela: reformas y eficiencia.",
+    intro: "Instalaciones, reformas y mejoras de eficiencia energética en Santiago de Compostela para viviendas, alojamientos, locales y comunidades, con trabajo programado.",
+    context: [
+      "Santiago combina una Zona Vella protegida, con edificios antiguos y obras que exigen cuidado, con campus universitarios y un parque amplio de pisos de alquiler y apartamentos turísticos. Son dos realidades que piden reformas eléctricas pero con criterios distintos.",
+      "En el casco histórico lo habitual son instalaciones antiguas que hay que renovar sin dañar acabados ni estructura. En los barrios de alquiler y alojamiento, la prioridad suele ser que la instalación sea segura, tenga la potencia adecuada y consuma menos.",
+      "Trabajamos Santiago con proyectos programados: revisión previa, alcance cerrado y documentación al terminar.",
+    ],
+    seo: {
+      title: "Electricista en Santiago de Compostela",
+      description: "Electricista en Santiago de Compostela: reformas, instalaciones y eficiencia energética para viviendas, alojamientos y locales. Pide presupuesto.",
+      path: "/zonas/santiago-de-compostela",
+      keywords: [
+        "electricista santiago de compostela",
+        "reforma electrica santiago",
+        "eficiencia energetica santiago de compostela",
+      ],
+    },
+    highlights: [
+      "Casco histórico y alquiler",
+      "Alojamientos y locales",
+      "Eficiencia energética",
+    ],
+    servicesCovered: [
+      "instalaciones-electricas",
+      "eficiencia-energetica",
+      "cuadros-electricos",
+    ],
+    faqs: [
+      { question: "¿Trabajáis en la Zona Vella?", answer: "Sí, con la planificación que exigen los edificios antiguos: recorridos de canalización que respeten acabados y, cuando procede, la autorización de la comunidad." },
+      { question: "¿Ayudáis a bajar el consumo de un apartamento o local?", answer: "Sí. Analizamos facturas, potencia contratada y equipos, y proponemos mejoras concretas con su coste, sin prometer ahorros que no podamos justificar." },
+      { question: "¿Cubrís Santiago con urgencias?", answer: "Atendemos Santiago como trabajo programado. Para urgencias te decimos desde el primer momento el plazo que podemos ofrecer." },
+    ],
+    origin: "proposed",
+  },
+  {
+    slug: "cangas",
+    name: "Cangas",
+    eyebrow: "Cobertura · Cangas",
+    title: "Electricista en Cangas: instalaciones y urgencias.",
+    intro: "Instalaciones, cuadros y urgencias eléctricas en Cangas do Morrazo para viviendas, comercios y negocios de costa, con acceso por Vigo.",
+    context: [
+      "Cangas está en la península del Morrazo, frente a Vigo, con comunicación por carretera y por barco. Es un municipio de costa con viviendas de uso habitual, segunda residencia y comercio de temporada, donde la humedad y el salitre pasan factura a cuadros, mecanismos y exteriores.",
+      "Los trabajos más frecuentes son revisiones de instalaciones tras temporales, protección de exteriores y garajes, ampliaciones de potencia en vivienda y adaptación de locales de hostelería y comercio.",
+      "Trabajamos Cangas dentro de nuestra zona habitual desde Vigo, también con respuesta ante incidencias.",
+    ],
+    seo: {
+      title: "Electricista en Cangas | Instalaciones",
+      description: "Electricista en Cangas do Morrazo: instalaciones, cuadros y urgencias para viviendas y negocios de costa, con presupuesto sin compromiso.",
+      path: "/zonas/cangas",
+      keywords: [
+        "electricista cangas",
+        "electricista cangas do morrazo",
+        "urgencias electricas cangas",
+      ],
+    },
+    highlights: [
+      "Costa, humedad y salitre",
+      "Vivienda y hostelería",
+      "Respuesta ante incidencias",
+    ],
+    servicesCovered: [
+      "instalaciones-electricas",
+      "cuadros-electricos",
+      "emergencias-24-7",
+    ],
+    faqs: [
+      { question: "¿Atendéis Cangas con rapidez?", answer: "Cangas entra en nuestra zona habitual desde Vigo. El plazo depende de la criticidad y del acceso en ese momento, y te lo indicamos al llamar." },
+      { question: "¿Qué problemas eléctricos son típicos de zona de costa?", answer: "Humedad en cuadros y mecanismos, corrosión en conexiones de exterior y disparos del diferencial tras temporales. Se resuelven con protecciones adecuadas y revisiones periódicas." },
+      { question: "¿Reformáis instalaciones de segunda residencia?", answer: "Sí. Revisamos el estado de la instalación antes de la temporada y corregimos lo que afecte a la seguridad." },
+    ],
+    origin: "proposed",
+  },
+  {
+    slug: "moana",
+    name: "Moaña",
+    eyebrow: "Cobertura · Moaña",
+    title: "Electricista en Moaña: instalaciones y mantenimiento.",
+    intro: "Instalaciones eléctricas, cuadros y mantenimiento en Moaña para viviendas, comercios y pequeña industria del Morrazo.",
+    context: [
+      "Moaña es uno de los municipios más densamente poblados del Morrazo, en la ría de Vigo, con núcleo urbano compacto, vivienda de uso habitual y talleres y pequeñas empresas ligadas a la industria y a los servicios.",
+      "En vivienda se repiten las reformas parciales y los aumentos de potencia. En negocio pesan más el mantenimiento y los cuadros: revisar protecciones, ordenar el cableado y dejar el cuadro documentado para quien venga después.",
+      "Moaña forma parte de nuestra zona habitual desde Vigo, de modo que combinamos obras programadas con respuesta ante incidencias.",
+    ],
+    seo: {
+      title: "Electricista en Moaña | Instalaciones",
+      description: "Electricista en Moaña: instalaciones, cuadros y mantenimiento para viviendas, comercios y talleres. Presupuesto sin compromiso.",
+      path: "/zonas/moana",
+      keywords: [
+        "electricista moaña",
+        "mantenimiento electrico moaña",
+        "instalaciones electricas moaña",
+      ],
+    },
+    highlights: [
+      "Vivienda y pequeña industria",
+      "Mantenimiento recurrente",
+      "Zona habitual desde Vigo",
+    ],
+    servicesCovered: [
+      "instalaciones-electricas",
+      "mantenimiento-preventivo",
+      "cuadros-electricos",
+    ],
+    faqs: [
+      { question: "¿Cubrís Moaña?", answer: "Sí, forma parte de nuestra zona habitual desde Vigo, tanto para obras programadas como para incidencias." },
+      { question: "¿Hacéis mantenimiento para talleres y comercios?", answer: "Sí. Pactamos la frecuencia de visitas, revisamos cuadros y protecciones y entregamos un informe con lo urgente separado de lo recomendable." },
+      { question: "¿Cómo me preparo para pedir presupuesto?", answer: "Con una foto del cuadro y la factura de la luz, que indica la potencia contratada, podemos orientarte antes de visitar." },
+    ],
+    origin: "proposed",
+  },
 ];
 
 export function getLocalityBySlug(
@@ -1015,7 +1276,7 @@ export const infoPages: Record<string, InfoPageEntry> = {
     title: "Instalaciones eléctricas en Vigo con una base técnica pensada para durar.",
     intro:
       "Electroria reordena y ejecuta instalaciones eléctricas para clientes que necesitan seguridad, cumplimiento y continuidad, no solo una reparación puntual.",
-    image: "/assets/images/empresa-team.png",
+    image: "/assets/images/empresa-team.webp",
     heroChips: services.map((service) => ({
       label: service.shortName,
       path: service.seo.path,
@@ -1119,8 +1380,8 @@ export const infoPages: Record<string, InfoPageEntry> = {
       {
         title: "Zonas habituales",
         paragraphs: [
-          "Trabajamos de forma prioritaria en Vigo, Redondela, Mos, Nigrán, Gondomar, Porriño y Pontevedra.",
-          "También asumimos trabajos programados en Santiago, A Coruña, Ourense y otras ubicaciones gallegas cuando el proyecto requiere una solución técnica concreta.",
+          "Trabajamos de forma prioritaria en Vigo, Redondela, Mos, Nigrán, Gondomar, Porriño, Pontevedra, Cangas y Moaña.",
+          "También asumimos trabajos programados en A Coruña, Ferrol, Santiago de Compostela y Ourense, y en otras ubicaciones gallegas cuando el proyecto requiere una solución técnica concreta.",
         ],
         links: localities.map((locality) => ({
           label: `Electricista en ${locality.name}`,
@@ -1413,6 +1674,18 @@ export const blogCategories: BlogCategoryEntry[] = [
     description:
       "Contenido técnico y comercial sobre cuadros eléctricos, componentes, normativa e instalaciones vinculadas.",
   },
+  {
+    slug: "reformas-y-normativa",
+    label: "Reformas y normativa",
+    description:
+      "Guías sobre reformas de instalaciones eléctricas, boletín eléctrico, revisión de viviendas antiguas y recarga de vehículo eléctrico, con la normativa que aplica en cada caso.",
+  },
+  {
+    slug: "mantenimiento-y-ahorro",
+    label: "Mantenimiento y ahorro",
+    description:
+      "Mantenimiento preventivo, urgencias, protecciones que saltan y ajuste de la potencia contratada para viviendas, comunidades y negocios.",
+  },
 ];
 
 function slugify(value: string): string {
@@ -1477,9 +1750,59 @@ function normalizeLegacyPost(raw: LegacyBlogPostRaw): BlogPostEntry {
   };
 }
 
-export const legacyBlogPosts: BlogPostEntry[] = (rawLegacyBlogPosts as LegacyBlogPostRaw[]).map(
-  normalizeLegacyPost
-);
+/** Las imágenes originales (electroria.com/wp-content) ya no existen: se usan portadas propias. */
+const LEGACY_COVERS: Record<string, string> = {
+  "instalacion-electrica-en-viviendas-guia-completa": "/assets/images/blog/instalacion-electrica-vivienda.webp",
+  "cuadros-electricos-funcionamiento-y-componentes": "/assets/images/blog/cuadros-funcionamiento.webp",
+  "cuadros-electricos-regulaciones-y-normativa": "/assets/images/blog/cuadros-normativa.webp",
+};
+
+/** Títulos SEO cortos (≤47 caracteres + marca) para los artículos migrados; el H1 conserva el título original. */
+const LEGACY_SEO_TITLES: Record<string, string> = {
+  "instalacion-electrica-en-viviendas-guia-completa": "Instalación eléctrica en viviendas: guía",
+  "cuadros-electricos-funcionamiento-y-componentes": "Cuadros eléctricos: funcionamiento",
+};
+
+function fromEditorial(article: (typeof editorialArticles)[number]): BlogPostEntry {
+  return {
+    slug: article.slug,
+    title: article.title,
+    summary: article.summary,
+    excerpt: article.summary,
+    category: article.category,
+    categorySlug: article.categorySlug,
+    author: SITE_NAME,
+    publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
+    featuredImage: article.featuredImage,
+    contentHtml: article.contentHtml,
+    readingTimeMinutes: estimateReadingTimeMinutes(article.contentHtml),
+    seo: {
+      title: article.seoTitle,
+      description: article.seoDescription,
+      path: `/blog/${article.slug}`,
+      keywords: article.keywords,
+    },
+    sourceUrl: "",
+    origin: "proposed",
+  };
+}
+
+/** Todos los artículos publicados (editoriales + migrados), del más reciente al más antiguo. */
+export const legacyBlogPosts: BlogPostEntry[] = [
+  ...editorialArticles.map(fromEditorial),
+  ...(rawLegacyBlogPosts as LegacyBlogPostRaw[]).map((raw) =>
+    normalizeLegacyPost({
+      ...raw,
+      featuredImage: LEGACY_COVERS[raw.slug] ?? raw.featuredImage,
+      contentHtml: extendLegacyHtml(raw.slug, raw.contentHtml),
+      updatedAt: LEGACY_COVERS[raw.slug] && raw.slug !== "instalacion-electrica-en-viviendas-guia-completa" ? "2026-12-04T09:00:00" : raw.updatedAt,
+    })
+  ).map((post) => ({
+    ...post,
+    seo: { ...post.seo, title: LEGACY_SEO_TITLES[post.slug] ?? post.seo.title },
+  })),
+].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 export function getServiceBySlug(slug: string | null | undefined): ServiceEntry | undefined {
   return services.find((service) => service.slug === slug);
@@ -1563,13 +1886,14 @@ export const publicStaticPaths = [
   "/proyectos",
   "/certificaciones",
   "/blog",
-  "/blog/categoria/cuadros-electricos",
+  ...blogCategories.map((category) => `/blog/categoria/${category.slug}`),
   "/contacto",
   "/aviso-legal",
   "/privacidad",
   "/cookies",
   ...services.map((service) => service.seo.path),
   ...localities.map((locality) => locality.seo.path),
+  ...localLandings.map((entry) => entry.seo.path),
   ...legacyBlogPosts.map((post) => post.seo.path),
 ];
 

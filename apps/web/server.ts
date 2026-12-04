@@ -17,6 +17,7 @@ import {
   publicStaticPaths,
   SITE_URL,
 } from "./src/app/site/content/site-content";
+import { getLocalLanding } from "./src/app/site/content/local-landings";
 
 type BlogListItem = {
   slug?: string;
@@ -172,7 +173,10 @@ async function resolveStatusCode(path: string, apiTarget: URL): Promise<number> 
   }
 
   if (path.startsWith("/servicios/")) {
-    const slug = path.split("/")[2] || "";
+    const [, , slug = "", zone = "", ...rest] = path.split("/");
+    if (zone) {
+      return !rest.length && getLocalLanding(slug, zone) ? 200 : 404;
+    }
     return getServiceBySlug(slug) ? 200 : 404;
   }
 

@@ -1,3 +1,4 @@
+import { LogoMarkComponent } from "./logo-mark.component";
 import { CommonModule } from "@angular/common";
 import { Component } from "@angular/core";
 import { RouterModule } from "@angular/router";
@@ -9,11 +10,10 @@ import {
   SITE_ADDRESS,
   SITE_EMAIL,
   SITE_NAME,
-  SITE_PHONE_ALT_LABEL,
   SITE_PHONE_ALT,
-  SITE_PHONE_LABEL,
+  SITE_PHONE_ALT_LABEL,
   SITE_PHONE,
-  SITE_REGION,
+  SITE_PHONE_LABEL,
   SITE_TAGLINE,
   SITE_WHATSAPP,
 } from "../content/site-content";
@@ -21,71 +21,61 @@ import {
 @Component({
   selector: "app-site-footer",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, LogoMarkComponent],
   template: `
     <footer class="site-footer">
-      <div class="site-container footer-grid">
+      <div class="wrap footer-grid">
         <div class="footer-brand">
-          <a class="brand" routerLink="/">
-            <span class="brand-mark">ER</span>
-            <span class="brand-copy">
-              <strong>{{ siteName }}</strong>
-              <small>Instalaciones eléctricas y cuadros a medida</small>
-            </span>
+          <a class="brand" routerLink="/" aria-label="Electroria, inicio">
+            <app-logo-mark></app-logo-mark>
+            <span class="brand__name">{{ siteName }}</span>
           </a>
           <p>{{ tagline }}</p>
         </div>
 
-        <div>
-          <h3>Navegación</h3>
-          <ul class="footer-list">
-            <li *ngFor="let item of quickLinks">
-              <a [routerLink]="item.path">{{ item.label }}</a>
-            </li>
+        <nav class="footer-col" aria-label="Navegación del pie">
+          <h2>Web</h2>
+          <ul>
+            <li *ngFor="let item of quickLinks"><a [routerLink]="item.path">{{ item.label }}</a></li>
+            <li><a routerLink="/certificaciones">Certificaciones</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h3>Servicios</h3>
-          <ul class="footer-list">
+        <nav class="footer-col" aria-label="Servicios">
+          <h2>Servicios</h2>
+          <ul>
             <li *ngFor="let service of serviceLinks">
               <a [routerLink]="service.seo.path">{{ service.shortName }}</a>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h3>Cobertura</h3>
-          <ul class="footer-list">
+        <nav class="footer-col" aria-label="Cobertura">
+          <h2>Dónde trabajamos</h2>
+          <ul>
             <li *ngFor="let locality of localityLinks">
               <a [routerLink]="locality.path">Electricista en {{ locality.label }}</a>
             </li>
           </ul>
-        </div>
+        </nav>
 
-        <div>
-          <h3>Contacto</h3>
-          <ul class="footer-list">
+        <address class="footer-col" style="font-style: normal">
+          <h2>Contacto</h2>
+          <ul>
             <li><a [href]="'tel:' + phone">{{ phoneLabel }}</a></li>
             <li><a [href]="'tel:' + phoneAlt">{{ phoneAltLabel }}</a></li>
-            <li>
-              <a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-            </li>
+            <li><a [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a [href]="'mailto:' + email">{{ email }}</a></li>
             <li>{{ address }}</li>
-            <li>{{ region }}</li>
           </ul>
-          <a class="button button-primary footer-button" routerLink="/contacto">
-            Solicitar presupuesto
-          </a>
-        </div>
+        </address>
       </div>
 
-      <div class="site-container footer-bar">
+      <div class="wrap footer-bar">
         <p>© {{ year }} {{ siteName }}. Instalaciones eléctricas en Vigo y Galicia.</p>
-        <div class="footer-meta">
+        <nav aria-label="Legal">
           <a *ngFor="let item of legalNav" [routerLink]="item.path">{{ item.label }}</a>
-        </div>
+        </nav>
       </div>
     </footer>
   `,
@@ -105,7 +95,6 @@ export class SiteFooterComponent {
   phoneAltLabel = SITE_PHONE_ALT_LABEL;
   phoneLabel = SITE_PHONE_LABEL;
   whatsapp = SITE_WHATSAPP;
-  region = SITE_REGION;
   siteName = SITE_NAME;
   tagline = SITE_TAGLINE;
   year = new Date().getFullYear();
