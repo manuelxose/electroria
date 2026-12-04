@@ -147,6 +147,6 @@ export const article: EditorialArticle = {
 
 <h2>Qué llevarte de esta guía</h2>
 <p>El boletín eléctrico es el documento que convierte una instalación en una instalación legal y registrada. Se necesita en altas, reformas importantes, aumentos de potencia y cambios de uso, y solo puede firmarlo una empresa instaladora autorizada tras realizar pruebas reales. La mayoría de los problemas no vienen del papel, sino de que la instalación no estaba preparada para ser certificada.</p>
-<p>Si tienes una vivienda o un local en Vigo, Pontevedra o el resto de Galicia y necesitas legalizar o ampliar la instalación, podemos revisarla contigo, decirte qué hay que corregir y encargarnos del certificado y de la gestión. Puedes <a href="/contacto">pedir presupuesto sin compromiso</a> o ver todos nuestros <a href="/servicios">servicios eléctricos</a>.</p>
+<p>Si tienes una vivienda o un local en Vigo, Pontevedra o el resto de Galicia y necesitas legalizar o ampliar la instalación, podemos revisarla contigo, decirte qué hay que corregir y encargarnos del certificado y de la gestión. Consulta el <a href="/boletin-electrico">precio cerrado de nuestro boletín eléctrico</a>, <a href="/contacto">pide presupuesto sin compromiso</a> o ver todos nuestros <a href="/servicios">servicios eléctricos</a>.</p>
 `,
 };

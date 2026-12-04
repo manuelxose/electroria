@@ -84,6 +84,18 @@ export const routes: Routes = [
           import("./site/pages/contact-page.component").then((m) => m.ContactPageComponent),
       },
       {
+        path: "boletin-electrico",
+        loadComponent: () =>
+          import("./site/pages/boletin-page.component").then((m) => m.BoletinPageComponent),
+      },
+      {
+        path: "calculadora-potencia",
+        loadComponent: () =>
+          import("./site/pages/calculadora-potencia-page.component").then(
+            (m) => m.CalculadoraPotenciaPageComponent
+          ),
+      },
+      {
         path: "aviso-legal",
         loadComponent: () =>
           import("./site/pages/info-page.component").then((m) => m.InfoPageComponent),

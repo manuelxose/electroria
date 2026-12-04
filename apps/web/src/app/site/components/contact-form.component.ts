@@ -47,6 +47,10 @@ export class ContactFormComponent implements OnInit {
 
   /** "compact": nombre, email, teléfono y servicio. "full": formulario completo de contacto. */
   @Input() variant: "full" | "compact" = "full";
+  /** Servicio preseleccionado (debe existir en contactServiceOptions). */
+  @Input() service = "";
+  /** Mensaje que se envía si el usuario no escribe otro (p. ej. resultado de una calculadora). */
+  @Input() message = "";
 
   contactForm: FormGroup;
   isSubmitting = false;
@@ -88,6 +92,10 @@ export class ContactFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.service) {
+      this.contactForm.patchValue({ serviceType: this.service });
+    }
+
     if (this.variant === "compact") {
       ["propertyType", "urgency", "message"].forEach((name) =>
         this.contactForm.controls[name]?.clearValidators()
@@ -150,6 +158,7 @@ export class ContactFormComponent implements OnInit {
         service2,
         message:
           this.contactForm.value.message
+          || this.message
           || `Solicitud rápida de presupuesto: ${this.contactForm.value.serviceType}.`,
         sourcePath: this.router.url,
         sourceLabel: "formulario-web-electroria",

@@ -187,6 +187,8 @@ export const footerLinks: NavEntry[] = [
   { label: "Empresa", path: "/empresa" },
   { label: "Cobertura", path: "/zonas" },
   { label: "Blog", path: "/blog" },
+  { label: "Boletín eléctrico (CIE)", path: "/boletin-electrico" },
+  { label: "Calculadora de potencia", path: "/calculadora-potencia" },
   { label: "Contacto", path: "/contacto" },
 ];
 
@@ -1640,6 +1642,8 @@ export const contactServiceOptions = [
   "Automatización industrial",
   "Eficiencia energética",
   "Emergencias 24/7",
+  "Boletín eléctrico (CIE)",
+  "Cambio de potencia",
   "No lo tengo claro todavía",
 ];
 
@@ -1888,6 +1892,8 @@ export const publicStaticPaths = [
   "/blog",
   ...blogCategories.map((category) => `/blog/categoria/${category.slug}`),
   "/contacto",
+  "/boletin-electrico",
+  "/calculadora-potencia",
   "/aviso-legal",
   "/privacidad",
   "/cookies",
