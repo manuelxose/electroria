@@ -164,10 +164,10 @@ function runDevMigrations() {
   return true;
 }
 
-function spawnRunner(name, command) {
+function spawnRunner(name, command, env = {}) {
   const child = spawn(command, {
     cwd: process.cwd(),
-    env: process.env,
+    env: { ...process.env, ...env },
     shell: true,
     stdio: ["inherit", "pipe", "pipe"],
   });
@@ -287,7 +287,9 @@ async function main() {
   }
 
   logSystem("API OK. Iniciando SSR web...");
-  spawnRunner("web", "npm run -w apps/web dev:ssr");
+  spawnRunner("web", "npm run -w apps/web dev:ssr", {
+    API_INTERNAL_URL: "http://127.0.0.1:3001",
+  });
 }
 
 process.on("SIGINT", () => stopAll(0));
