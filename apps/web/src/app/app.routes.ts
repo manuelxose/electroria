@@ -96,6 +96,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: "administradores-de-fincas",
+        loadComponent: () =>
+          import("./site/pages/administradores-fincas-page.component").then(
+            (m) => m.AdministradoresFincasPageComponent
+          ),
+      },
+      {
         path: "aviso-legal",
         loadComponent: () =>
           import("./site/pages/info-page.component").then((m) => m.InfoPageComponent),
