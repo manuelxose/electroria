@@ -1,3 +1,7 @@
+import { getLocalLanding } from "../content/local-landings";
+import { nearbyLocalities } from "../content/local-seo";
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
+import { ContactFormComponent } from "../components/contact-form.component";
 import { CommonModule } from "@angular/common";
 import { Component, DestroyRef, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -15,93 +19,130 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-locality-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent, ContactFormComponent],
   template: `
     <ng-container *ngIf="locality as current; else missingLocality">
-      <section class="page-hero section">
-        <div class="site-container page-hero__inner">
-          <span class="eyebrow">{{ current.eyebrow }}</span>
+      <app-breadcrumbs
+        [items]="[{ label: 'Cobertura', path: '/zonas' }, { label: current.name }]"
+      ></app-breadcrumbs>
+
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <p class="kicker">{{ current.eyebrow }}</p>
           <h1>{{ current.title }}</h1>
           <p class="lead">{{ current.intro }}</p>
-          <div class="hero-actions">
-            <a class="button button-primary" routerLink="/contacto">Solicitar presupuesto</a>
-            <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
+          <div class="actions">
+            <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+            <a class="btn btn--line" href="tel:+34682047802">Llamar al 682 04 78 02</a>
           </div>
         </div>
       </section>
 
-      <section class="section section-accent">
-        <div class="site-container card-grid card-grid--three">
-          <article class="surface-card" *ngFor="let item of current.highlights">
-            <h3>{{ item }}</h3>
-          </article>
+      <section class="section" style="padding-top: 0">
+        <div class="wrap cols-3">
+          <div class="panel" *ngFor="let item of current.highlights; let i = index">
+            <span class="tag" style="justify-self: start">0{{ i + 1 }}</span>
+            <h2 style="font-size: 1.0625rem; line-height: 1.35">{{ item }}</h2>
+          </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="site-container section-head">
-          <span class="eyebrow">Servicios en {{ current.name }}</span>
-          <h2>Líneas de servicio disponibles en la zona.</h2>
-        </div>
-        <div class="site-container card-grid card-grid--three">
-          <article
-            class="surface-card service-card service-card--stacked"
-            *ngFor="let service of coveredServices"
-          >
-            <figure class="service-card__image" *ngIf="imageOf(service) as image">
-              <img
-                [src]="image"
-                [alt]="service.name"
-                width="600"
-                height="400"
-                loading="lazy"
-                decoding="async"
-              >
-            </figure>
-            <span class="chip">{{ service.badge }}</span>
-            <h3>{{ service.name }}</h3>
-            <p>{{ service.summary }}</p>
-            <div class="service-card__footer">
-              <a class="text-link" [routerLink]="service.seo.path">Ver detalle</a>
-            </div>
-          </article>
+      <section class="section" style="padding-top: 0" *ngIf="current.context?.length">
+        <div class="wrap split">
+          <div class="sec-head sec-head--sm" style="margin-bottom: 0">
+            <p class="kicker">Contexto local</p>
+            <h2>Trabajar en {{ current.name }}</h2>
+          </div>
+          <div class="stack-lg">
+            <p *ngFor="let paragraph of current.context" style="font-size: 1.0625rem; color: var(--ink-2)">
+              {{ paragraph }}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section class="section section-dark">
-        <div class="site-container final-cta">
-          <span class="eyebrow">Siguiente paso</span>
-          <h2>Cuéntanos el alcance y coordinamos revisión, plan y presupuesto.</h2>
-          <div class="cta-actions">
-            <a class="button button-primary" routerLink="/contacto">Solicitar presupuesto</a>
-            <a class="button button-ghost" href="tel:+34682047802">682 04 78 02</a>
+      <section class="section section--tint">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Servicios en {{ current.name }}</p>
+            <h2>Qué hacemos en {{ current.name }}</h2>
+          </div>
+          <div class="svc-grid">
+            <article class="svc" *ngFor="let service of coveredServices">
+              <div class="svc__media">
+                <img
+                  *ngIf="imageOf(service) as image"
+                  [src]="image"
+                  [alt]="service.name + ' en ' + current.name"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="svc__body">
+                <h3>{{ service.name }}</h3>
+                <p>{{ service.summary }}</p>
+                <div class="svc__foot">
+                  <a class="link" [routerLink]="landingPath(service, current.slug) || service.seo.path">
+                    {{ service.shortName }} en {{ current.name }}
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="section">
-        <div class="site-container section-head">
-          <span class="eyebrow">FAQ</span>
-          <h2>Preguntas frecuentes sobre la cobertura en {{ current.name }}.</h2>
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Preguntas frecuentes</p>
+            <h2>Preguntas sobre electricistas en {{ current.name }}</h2>
+          </div>
+          <div class="faq">
+            <details *ngFor="let item of current.faqs">
+              <summary>{{ item.question }}</summary>
+              <p>{{ item.answer }}</p>
+            </details>
+          </div>
         </div>
-        <div class="site-container faq-list">
-          <details class="faq-item" *ngFor="let item of current.faqs">
-            <summary>{{ item.question }}</summary>
-            <p>{{ item.answer }}</p>
-          </details>
+      </section>
+
+      <section class="section section--tint" *ngIf="nearby.length">
+        <div class="wrap">
+          <div class="sec-head sec-head--sm">
+            <p class="kicker">Zonas cercanas</p>
+            <h2>También trabajamos cerca de {{ current.name }}</h2>
+          </div>
+          <div class="chips">
+            <a class="chip" *ngFor="let zone of nearby" [routerLink]="zone.seo.path">Electricista en {{ zone.name }}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--ink on-dark" id="presupuesto">
+        <div class="wrap form-grid">
+          <div class="stack">
+            <p class="kicker">Presupuesto en {{ current.name }}</p>
+            <h2 style="font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); letter-spacing: -0.02em">
+              Cuéntanos qué necesitas en {{ current.name }}
+            </h2>
+            <p>Revisamos alcance, plazo y presupuesto contigo. Respuesta en menos de 24 horas laborables.</p>
+          </div>
+          <app-contact-form variant="compact"></app-contact-form>
         </div>
       </section>
     </ng-container>
 
     <ng-template #missingLocality>
-      <section class="section">
-        <div class="site-container surface-card">
-          <span class="eyebrow">Zona no encontrada</span>
-          <h1>La zona solicitada no existe.</h1>
-          <p class="lead">Puedes revisar la página de cobertura o contactar directamente.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" routerLink="/zonas">Ver cobertura</a>
-            <a class="button button-secondary" routerLink="/contacto">Contactar</a>
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <h1>La zona solicitada no existe</h1>
+          <p class="lead">Revisa la página de cobertura o contacta directamente.</p>
+          <div class="actions">
+            <a class="btn btn--primary" routerLink="/zonas">Ver cobertura</a>
+            <a class="btn btn--line" routerLink="/contacto">Contactar</a>
           </div>
         </div>
       </section>
@@ -113,6 +154,7 @@ export class LocalityPageComponent implements OnInit {
 
   locality?: LocalityEntry;
   coveredServices: ServiceEntry[] = [];
+  nearby: LocalityEntry[] = [];
 
   constructor(
     private readonly route: ActivatedRoute,
@@ -126,6 +168,8 @@ export class LocalityPageComponent implements OnInit {
       this.coveredServices = (this.locality?.servicesCovered ?? [])
         .map((serviceSlug) => getServiceBySlug(serviceSlug))
         .filter((service): service is ServiceEntry => Boolean(service));
+
+      this.nearby = this.locality ? nearbyLocalities(this.locality.slug) : [];
 
       if (!this.locality) {
         this.seo.update({
@@ -151,9 +195,19 @@ export class LocalityPageComponent implements OnInit {
             ])
           ),
           this.seo.createFaqSchema(this.locality.faqs),
+          this.seo.createServiceSchema(
+            `Electricista en ${this.locality.name}`,
+            this.locality.seo.description,
+            this.locality.seo.path,
+            this.locality.name
+          ),
         ],
       });
     });
+  }
+
+  landingPath(service: ServiceEntry, zone: string): string | undefined {
+    return getLocalLanding(service.slug, zone)?.seo.path;
   }
 
   imageOf(service: ServiceEntry): string | undefined {

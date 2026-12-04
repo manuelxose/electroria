@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, DestroyRef, Inject, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -19,47 +20,41 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-blog-category-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent],
   template: `
     <ng-container *ngIf="category as current; else missingCategory">
-      <section class="page-hero section">
-        <div class="site-container page-hero__inner">
-          <span class="eyebrow">Categoría</span>
+      <app-breadcrumbs
+        [items]="[{ label: 'Blog', path: '/blog' }, { label: current.label }]"
+      ></app-breadcrumbs>
+
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <p class="kicker">Categoría</p>
           <h1>{{ current.label }}</h1>
           <p class="lead">{{ current.description }}</p>
         </div>
       </section>
 
-      <section class="section">
-        <div class="site-container card-grid card-grid--three">
-          <article class="surface-card article-card" *ngFor="let post of posts">
-            <figure class="article-card__image" *ngIf="post.featuredImage">
-              <img
-                [src]="post.featuredImage"
-                [alt]="post.title"
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              >
-            </figure>
-            <span class="chip chip-soft">{{ post.category }}</span>
-            <h2>{{ post.title }}</h2>
+      <section class="section" style="padding-top: 0">
+        <div class="wrap post-grid">
+          <article class="post" *ngFor="let post of posts">
+            <a class="post__img" *ngIf="post.featuredImage" [routerLink]="post.seo.path" tabindex="-1" aria-hidden="true">
+              <img [src]="post.featuredImage" [alt]="post.title" width="1280" height="720" loading="lazy" decoding="async">
+            </a>
+            <p class="meta">{{ post.category }} · {{ post.readingTimeMinutes }} min</p>
+            <h2><a [routerLink]="post.seo.path">{{ post.title }}</a></h2>
             <p>{{ post.summary }}</p>
-            <div class="article-meta">{{ post.readingTimeMinutes }} min</div>
-            <a class="text-link" [routerLink]="post.seo.path">Leer artículo</a>
           </article>
         </div>
       </section>
     </ng-container>
 
     <ng-template #missingCategory>
-      <section class="section">
-        <div class="site-container surface-card">
-          <span class="eyebrow">Categoría no encontrada</span>
-          <h1>La categoría solicitada no existe.</h1>
-          <p class="lead">Puedes volver al blog principal para explorar el contenido disponible.</p>
-          <a class="button button-primary" routerLink="/blog">Volver al blog</a>
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <h1>La categoría no existe</h1>
+          <p class="lead">Vuelve al blog para ver todo el contenido disponible.</p>
+          <div class="actions"><a class="btn btn--primary" routerLink="/blog">Volver al blog</a></div>
         </div>
       </section>
     </ng-template>

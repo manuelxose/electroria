@@ -3,14 +3,14 @@ import {
   CommonModule,
   isPlatformBrowser,
 } from "@angular/common";
-import { Component, Inject, OnInit, PLATFORM_ID } from "@angular/core";
+import { Component, Inject, Input, OnInit, PLATFORM_ID } from "@angular/core";
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, RouterModule } from "@angular/router";
 import {
   CONTACT_REPOSITORY,
   ContactRepository,
@@ -40,10 +40,13 @@ type TurnstileWindow = Window &
   selector: "app-contact-form",
   templateUrl: "./contact-form.component.html",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule],
 })
 export class ContactFormComponent implements OnInit {
   readonly turnstileElementId = "electroria-turnstile";
+
+  /** "compact": nombre, email, teléfono y servicio. "full": formulario completo de contacto. */
+  @Input() variant: "full" | "compact" = "full";
 
   contactForm: FormGroup;
   isSubmitting = false;
@@ -85,6 +88,13 @@ export class ContactFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    if (this.variant === "compact") {
+      ["propertyType", "urgency", "message"].forEach((name) =>
+        this.contactForm.controls[name]?.clearValidators()
+      );
+      this.contactForm.updateValueAndValidity({ emitEvent: false });
+    }
+
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
@@ -138,11 +148,13 @@ export class ContactFormComponent implements OnInit {
         company: this.contactForm.value.company || undefined,
         service1: this.contactForm.value.serviceType,
         service2,
-        message: this.contactForm.value.message,
+        message:
+          this.contactForm.value.message
+          || `Solicitud rápida de presupuesto: ${this.contactForm.value.serviceType}.`,
         sourcePath: this.router.url,
         sourceLabel: "formulario-web-electroria",
-        propertyType: this.contactForm.value.propertyType,
-        urgency: this.contactForm.value.urgency,
+        propertyType: this.contactForm.value.propertyType || undefined,
+        urgency: this.contactForm.value.urgency || undefined,
         budget: this.contactForm.value.budget || undefined,
         website: this.contactForm.value.website || "",
         privacy: Boolean(this.contactForm.value.privacy),

@@ -8,19 +8,17 @@ import { SeoService } from "../services/seo.service";
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <section class="section">
-      <div class="site-container surface-card">
-        <span class="eyebrow">404</span>
-        <h1>Esta página no existe o ha sido redirigida.</h1>
+    <section class="page-hero">
+      <div class="wrap page-hero__copy" style="padding-block: 48px">
+        <p class="kicker">Error 404</p>
+        <h1>Esta página no existe o se ha movido</h1>
         <p class="lead">
-          La nueva base de Electroria corrige varias rutas rotas del sitio
-          anterior. Si no encuentras lo que buscabas, usa los accesos
-          principales.
+          Puede que el enlace sea antiguo. Prueba con estos accesos o llámanos y te ayudamos.
         </p>
-        <div class="hero-actions">
-          <a class="button button-primary" routerLink="/">Ir al inicio</a>
-          <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
-          <a class="button button-secondary" routerLink="/contacto">Contactar</a>
+        <div class="actions">
+          <a class="btn btn--primary" routerLink="/">Ir al inicio</a>
+          <a class="btn btn--line" routerLink="/servicios">Ver servicios</a>
+          <a class="btn btn--line" routerLink="/contacto">Contactar</a>
         </div>
       </div>
     </section>

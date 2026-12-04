@@ -1,60 +1,22 @@
-<header class="site-header" [class.is-menu-open]="menuOpen">
-  <div class="site-header__topbar">
-    <div class="site-container site-header__topbar-inner">
-      <div class="site-header__topbar-left">
-        <a [href]="'tel:' + phone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          {{ phoneLabel }}
-        </a>
-        <a [href]="'mailto:' + email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
-          {{ email }}
-        </a>
-      </div>
-      <div class="site-header__topbar-right">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Vigo · Pontevedra · Galicia
-        </span>
-        <a [href]="whatsapp" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
-          WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="site-container site-header__bar">
-    <a class="site-header__brand" routerLink="/" aria-label="Ir a la home de Electroria">
-      <span class="site-header__mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </span>
-      <span class="site-header__brand-copy">
-        <strong>{{ siteName }}</strong>
-        <small>Instalaciones eléctricas en Galicia</small>
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" routerLink="/" aria-label="Electroria, inicio">
+      <app-logo-mark></app-logo-mark>
+      <span>
+        <span class="brand__name">{{ siteName }}</span>
+        <span class="brand__sub">Instalaciones eléctricas en Galicia</span>
       </span>
     </a>
 
-    <nav class="site-header__desktop-nav" aria-label="Navegación principal">
-      <div class="site-header__nav-item">
-        <a
-          routerLink="/servicios"
-          routerLinkActive="is-active"
-          aria-haspopup="true"
-          aria-expanded="false"
-        >
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-dd">
+        <button type="button" aria-haspopup="true">
           Servicios
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        </a>
-        <div class="site-header__dropdown" role="menu" aria-label="Servicios">
-          <a
-            role="menuitem"
-            *ngFor="let service of serviceLinks"
-            [routerLink]="service.seo.path"
-          >{{ service.shortName }}</a>
-          <a class="site-header__dropdown-all" role="menuitem" routerLink="/servicios">
-            Ver todos los servicios
-          </a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-dd__panel">
+          <a *ngFor="let service of serviceLinks" [routerLink]="service.seo.path">{{ service.shortName }}</a>
+          <a class="nav-dd__all" routerLink="/servicios">Ver todos los servicios</a>
         </div>
       </div>
       <a
@@ -62,102 +24,66 @@
         [routerLink]="item.path"
         routerLinkActive="is-active"
         [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-      >
-        {{ item.label }}
-      </a>
+      >{{ item.label }}</a>
     </nav>
 
-    <div class="site-header__desktop-actions">
-      <a
-        class="site-header__icon-link"
-        [href]="'tel:' + phone"
-        [attr.aria-label]="'Llamar por teléfono: ' + phoneLabel"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="site-header__action-label">{{ phoneLabel }}</span>
+    <div class="header-actions">
+      <a class="header-phone" [href]="'tel:' + phone" [attr.aria-label]="'Llamar al ' + phoneLabel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        {{ phoneLabel }}
       </a>
-      <a class="button button-primary site-header__primary-action" routerLink="/contacto">
-        Solicitar presupuesto
-      </a>
-    </div>
-
-    <div class="site-header__mobile-actions">
-      <a class="button button-primary site-header__mobile-cta" routerLink="/contacto">
-        Presupuesto
-      </a>
+      <a class="btn btn--primary btn--sm" routerLink="/contacto">Pedir presupuesto</a>
       <button
         #menuButton
-        class="site-header__toggle"
+        class="menu-btn"
         type="button"
-        [class.is-open]="menuOpen"
         [attr.aria-expanded]="menuOpen"
         [attr.aria-controls]="menuPanelId"
-        [attr.aria-label]="menuOpen ? 'Cerrar menu' : 'Abrir menu'"
+        aria-label="Abrir menú"
         (click)="toggleMenu()"
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div *ngIf="menuOpen" class="site-header__backdrop" aria-hidden="true" (click)="closeMenu()"></div>
+<div *ngIf="menuOpen" class="drawer-backdrop" aria-hidden="true" (click)="closeMenu()"></div>
 
 <aside
   *ngIf="menuOpen"
-  class="site-header__drawer"
+  class="drawer"
   [attr.id]="menuPanelId"
   role="dialog"
   aria-modal="true"
-  aria-label="Menu principal"
+  aria-label="Menú principal"
 >
-  <div class="site-container site-header__drawer-inner">
-    <div class="site-header__drawer-head">
-      <div class="site-header__drawer-copy">
-        <span class="panel-label">Menu</span>
-        <p>Servicios, cobertura y contacto.</p>
-      </div>
+  <div class="drawer__head">
+    <span class="brand__name">{{ siteName }}</span>
+    <button
+      #drawerCloseButton
+      class="menu-btn"
+      type="button"
+      aria-label="Cerrar menú"
+      (click)="closeMenu()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
 
-      <button
-        #drawerCloseButton
-        class="site-header__drawer-close"
-        type="button"
-        aria-label="Cerrar menu"
-        (click)="closeMenu()"
-      >
-        Cerrar
-      </button>
-    </div>
+  <nav class="drawer__nav" aria-label="Menú principal">
+    <a
+      *ngFor="let item of navigation"
+      [routerLink]="item.path"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      (click)="closeMenuAndFollow()"
+    >{{ item.label }}</a>
+  </nav>
 
-    <nav class="site-header__drawer-nav" aria-label="Menu principal">
-      <a
-        *ngFor="let item of navigation"
-        [routerLink]="item.path"
-        routerLinkActive="is-active"
-        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-        (click)="closeMenuAndFollow()"
-      >
-        {{ item.label }}
-      </a>
-    </nav>
-
-    <div class="site-header__drawer-actions">
-      <a class="button button-secondary" [href]="'tel:' + phone">
-        {{ phoneLabel }}
-      </a>
-      <a
-        class="button button-whatsapp"
-        [href]="whatsapp"
-        target="_blank"
-        rel="noopener"
-        aria-label="Contactar por WhatsApp"
-      >WhatsApp</a>
-      <a class="button button-primary" routerLink="/contacto" (click)="closeMenuAndFollow()">
-        Solicitar presupuesto
-      </a>
-      <a class="button button-secondary" [href]="'mailto:' + email">{{ email }}</a>
-    </div>
+  <div class="drawer__actions">
+    <a class="btn btn--primary" routerLink="/contacto" (click)="closeMenuAndFollow()">Pedir presupuesto</a>
+    <a class="btn btn--line" [href]="'tel:' + phone">Llamar al {{ phoneLabel }}</a>
+    <a class="btn btn--wa" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </aside>

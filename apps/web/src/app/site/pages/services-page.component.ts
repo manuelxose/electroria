@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
@@ -17,81 +18,73 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-services-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent],
   template: `
-    <section class="page-hero section">
-      <div class="site-container page-hero__inner">
-        <span class="eyebrow">Servicios</span>
-        <h1>Servicios eléctricos organizados por necesidad técnica real.</h1>
+    <app-breadcrumbs [items]="[{ label: 'Servicios' }]"></app-breadcrumbs>
+
+    <section class="page-hero">
+      <div class="wrap page-hero__copy">
+        <p class="kicker">Servicios</p>
+        <h1>Servicios eléctricos en Vigo y Galicia</h1>
         <p class="lead">
-          Instalaciones, cuadros, mantenimiento, automatización, eficiencia y
-          urgencias para clientes que necesitan una base eléctrica seria y
-          mantenible.
+          Instalaciones, cuadros a medida, mantenimiento, automatización, eficiencia y
+          urgencias para vivienda, comercio e industria. Elige el servicio o cuéntanos tu caso.
         </p>
+        <div class="actions">
+          <a class="btn btn--primary" routerLink="/contacto">Pedir presupuesto</a>
+          <a class="btn btn--line" href="tel:+34682047802">Llamar al 682 04 78 02</a>
+        </div>
       </div>
     </section>
 
-    <section class="section section-accent">
-      <div class="site-container card-grid card-grid--two">
-        <article class="surface-card" *ngFor="let group of groups">
+    <section class="section" style="padding-top: 0" *ngFor="let group of groups">
+      <div class="wrap">
+        <div class="sec-head">
           <h2>{{ group.title }}</h2>
           <p>{{ group.description }}</p>
-          <ul class="plain-list">
-            <li *ngFor="let slug of group.serviceSlugs">{{ getServiceName(slug) }}</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="site-container section-head">
-        <span class="eyebrow">Catálogo</span>
-        <h2>Qué hacemos exactamente en cada línea de servicio.</h2>
-        <p>
-          Cada servicio cierra con alcance claro, ejecución coordinada y
-          documentación preparada para explotación y mantenimiento.
-        </p>
-      </div>
-      <div class="site-container card-grid card-grid--three">
-        <article class="service-card surface-card service-card--media" *ngFor="let service of serviceList">
-          <figure class="service-card__media">
-            <img
-              *ngIf="imageOf(service) as image"
-              [src]="image"
-              [alt]="service.name"
-              width="600"
-              height="400"
-              loading="lazy"
-              decoding="async"
-            >
-          </figure>
-          <div class="service-card__body">
-            <span class="service-card__icon" [innerHTML]="serviceIcon(service.slug)"></span>
-            <span class="chip">{{ service.badge }}</span>
-            <h2>{{ service.name }}</h2>
-            <p>{{ service.summary }}</p>
-            <ul class="plain-list">
-              <li *ngFor="let item of service.deliverables.slice(0, 2)">{{ item }}</li>
-            </ul>
-            <div class="service-card__footer">
-              <a class="text-link" [routerLink]="service.seo.path">Ver servicio <span aria-hidden="true">→</span></a>
-              <a class="text-link" routerLink="/contacto">Presupuesto</a>
+        </div>
+        <div class="svc-grid">
+          <article class="svc" *ngFor="let service of servicesOf(group.serviceSlugs)">
+            <div class="svc__media">
+              <img
+                *ngIf="imageOf(service) as image"
+                [src]="image"
+                [alt]="service.name"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="tag">{{ service.badge }}</span>
             </div>
-          </div>
-        </article>
+            <div class="svc__body">
+              <h3>{{ service.name }}</h3>
+              <p>{{ service.summary }}</p>
+              <ul class="svc__list">
+                <li *ngFor="let item of service.deliverables.slice(0, 3)">{{ item }}</li>
+              </ul>
+              <div class="svc__foot">
+                <a class="link" [routerLink]="service.seo.path">Ver servicio</a>
+                <a class="link" routerLink="/contacto">Pedir presupuesto</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section section-accent">
-      <div class="site-container section-head">
-        <span class="eyebrow">FAQ</span>
-        <h2>Dudas habituales antes de contratar una intervención.</h2>
-      </div>
-      <div class="site-container faq-list">
-        <details class="faq-item" *ngFor="let item of faqs">
-          <summary>{{ item.question }}</summary>
-          <p>{{ item.answer }}</p>
-        </details>
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Dudas habituales antes de contratar</h2>
+        </div>
+        <div class="faq">
+          <details *ngFor="let item of faqs">
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        </div>
       </div>
     </section>
   `,
@@ -140,8 +133,10 @@ export class ServicesPageComponent implements OnInit {
     });
   }
 
-  getServiceName(slug: string): string {
-    return services.find((service) => service.slug === slug)?.name ?? slug;
+  servicesOf(slugs: string[]): ServiceEntry[] {
+    return slugs
+      .map((slug) => services.find((service) => service.slug === slug))
+      .filter((service): service is ServiceEntry => Boolean(service));
   }
 
   imageOf(service: ServiceEntry): string | undefined {

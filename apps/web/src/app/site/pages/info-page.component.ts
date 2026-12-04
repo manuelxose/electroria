@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, DestroyRef, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -8,48 +9,54 @@ import { SeoService } from "../services/seo.service";
 @Component({
   selector: "app-info-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent],
   template: `
     <ng-container *ngIf="page as current; else missingPage">
-      <section class="page-hero section">
-        <div class="site-container page-hero__inner">
-          <span class="eyebrow">{{ current.eyebrow }}</span>
-          <h1>{{ current.title }}</h1>
-          <p class="lead">{{ current.intro }}</p>
-          <div class="chip-links" *ngIf="current.heroChips?.length">
-            <a *ngFor="let chip of current.heroChips" [routerLink]="chip.path">
-              {{ chip.label }}
-            </a>
+      <app-breadcrumbs [items]="[{ label: current.eyebrow }]"></app-breadcrumbs>
+
+      <section class="page-hero">
+        <div class="wrap page-hero__grid" [class.page-hero__grid--media]="current.image">
+          <div class="page-hero__copy">
+            <p class="kicker">{{ current.eyebrow }}</p>
+            <h1>{{ current.title }}</h1>
+            <p class="lead">{{ current.intro }}</p>
+            <div class="chips" *ngIf="current.heroChips?.length">
+              <a *ngFor="let chip of current.heroChips" [routerLink]="chip.path">{{ chip.label }}</a>
+            </div>
           </div>
-          <figure class="info-hero__image" *ngIf="current.image">
-            <img
-              [src]="current.image"
-              [alt]="current.title"
-              width="800"
-              height="500"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            >
-          </figure>
+          <img
+            *ngIf="current.image"
+            class="page-hero__photo"
+            [src]="current.image"
+            [alt]="current.title"
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          >
         </div>
       </section>
 
-      <section class="section" *ngIf="current.highlights?.length">
-        <div class="site-container card-grid card-grid--three">
-          <article class="surface-card" *ngFor="let item of current.highlights">
-            <h3>{{ item.title }}</h3>
+      <section class="section" style="padding-top: 0" *ngIf="current.highlights?.length">
+        <div class="wrap cols-3">
+          <div class="panel" *ngFor="let item of current.highlights; let i = index">
+            <span class="tag" style="justify-self: start">0{{ i + 1 }}</span>
+            <h2>{{ item.title }}</h2>
             <p>{{ item.description }}</p>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section class="section" *ngFor="let section of current.sections; let index = index">
-        <div class="site-container" [class.section-head]="index === 0">
-          <div class="surface-card">
-            <h2>{{ section.title }}</h2>
-            <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
-            <ul class="plain-list" *ngIf="section.bullets?.length">
+      <section class="section" style="padding-top: 0" *ngFor="let section of current.sections">
+        <div class="wrap split" style="border-top: 1px solid var(--line); padding-top: 48px">
+          <h2 style="font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); letter-spacing: -0.02em">
+            {{ section.title }}
+          </h2>
+          <div class="stack-lg">
+            <p *ngFor="let paragraph of section.paragraphs" style="color: var(--ink-2); font-size: 1.0625rem">
+              {{ paragraph }}
+            </p>
+            <ul class="checklist" *ngIf="section.bullets?.length">
               <li *ngFor="let item of section.bullets">{{ item }}</li>
             </ul>
             <ul class="zone-links" *ngIf="section.links?.length">
@@ -61,40 +68,45 @@ import { SeoService } from "../services/seo.service";
         </div>
       </section>
 
-      <section class="section" *ngIf="current.faqs?.length">
-        <div class="site-container section-head">
-          <span class="eyebrow">FAQ</span>
-          <h2>Preguntas frecuentes</h2>
-        </div>
-        <div class="site-container faq-list">
-          <details class="faq-item" *ngFor="let item of current.faqs">
-            <summary>{{ item.question }}</summary>
-            <p>{{ item.answer }}</p>
-          </details>
+      <section class="section section--tint" *ngIf="current.faqs?.length">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Preguntas frecuentes</p>
+            <h2>Preguntas frecuentes</h2>
+          </div>
+          <div class="faq">
+            <details *ngFor="let item of current.faqs">
+              <summary>{{ item.question }}</summary>
+              <p>{{ item.answer }}</p>
+            </details>
+          </div>
         </div>
       </section>
 
-      <section class="section section-dark" *ngIf="current.ctaLabel && current.ctaPath">
-        <div class="site-container final-cta">
-          <span class="eyebrow">Siguiente paso</span>
-          <h2>Si necesitas aterrizar este punto en tu caso real, revisamos el alcance contigo.</h2>
-          <div class="cta-actions">
-            <a class="button button-primary" [routerLink]="current.ctaPath">{{ current.ctaLabel }}</a>
-            <a class="button button-ghost" routerLink="/servicios">Ver servicios</a>
+      <section class="section" *ngIf="current.ctaLabel && current.ctaPath">
+        <div class="wrap">
+          <div class="cta-band on-dark">
+            <div>
+              <h2>¿Lo vemos aplicado a tu caso?</h2>
+              <p>Revisamos el alcance contigo y te decimos qué haría falta, sin compromiso.</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn--primary" [routerLink]="current.ctaPath">{{ current.ctaLabel }}</a>
+              <a class="btn btn--line" routerLink="/servicios">Ver servicios</a>
+            </div>
           </div>
         </div>
       </section>
     </ng-container>
 
     <ng-template #missingPage>
-      <section class="section">
-        <div class="site-container surface-card">
-          <span class="eyebrow">Página no encontrada</span>
-          <h1>La página solicitada no existe.</h1>
-          <p class="lead">Puedes volver al inicio o explorar nuestros servicios principales.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" routerLink="/">Ir al inicio</a>
-            <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <h1>La página solicitada no existe</h1>
+          <p class="lead">Vuelve al inicio o explora los servicios principales.</p>
+          <div class="actions">
+            <a class="btn btn--primary" routerLink="/">Ir al inicio</a>
+            <a class="btn btn--line" routerLink="/servicios">Ver servicios</a>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
 import { CommonModule } from "@angular/common";
 import { Component, DestroyRef, Inject, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -42,76 +43,72 @@ type ArticleView = {
 @Component({
   selector: "app-article-page",
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent],
   template: `
     <ng-container *ngIf="article as current; else articleNotFound">
-      <section class="page-hero section">
-        <div class="site-container page-hero__inner">
-          <span class="eyebrow">{{ current.category }}</span>
-          <h1>{{ current.title }}</h1>
-          <p class="lead">{{ current.summary }}</p>
-          <div class="article-meta">{{ current.readingTimeLabel }} · {{ current.publishedLabel }}</div>
-          <figure class="article-featured" *ngIf="current.featuredImage">
-            <img
-              [src]="current.featuredImage"
-              [alt]="current.title"
-              width="1280"
-              height="720"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            >
-          </figure>
+      <app-breadcrumbs
+        [items]="[{ label: 'Blog', path: '/blog' }, { label: current.title }]"
+      ></app-breadcrumbs>
+
+      <article>
+        <header class="page-hero" style="padding-bottom: 32px">
+          <div class="wrap page-hero__copy">
+            <p class="kicker">{{ current.category }}</p>
+            <h1>{{ current.title }}</h1>
+            <p class="lead">{{ current.summary }}</p>
+            <p class="meta">{{ current.readingTimeLabel }} · {{ current.publishedLabel }}</p>
+          </div>
+        </header>
+
+        <div class="wrap" *ngIf="current.featuredImage" style="margin-bottom: 48px">
+          <img
+            class="article-photo"
+            [src]="current.featuredImage"
+            [alt]="current.title"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
         </div>
-      </section>
 
-      <section class="section">
-        <div class="site-container article-layout">
-          <article class="article-content surface-card">
-            <div class="article-richtext" [innerHTML]="current.contentHtml"></div>
-          </article>
+        <div class="wrap article-layout" style="padding-bottom: 80px">
+          <div class="richtext" [innerHTML]="current.contentHtml"></div>
 
-          <aside class="article-sidebar surface-card">
-            <span class="panel-label">Siguiente paso</span>
-            <p>
-              Si este artículo encaja con tu caso, lo más útil es revisar el
-              alcance técnico y valorar una siguiente actuación.
-            </p>
-            <a class="button button-primary" routerLink="/contacto">Solicitar presupuesto</a>
-            <a class="button button-secondary" routerLink="/blog">Volver al blog</a>
+          <aside class="aside-sticky panel" aria-label="Siguiente paso">
+            <h2>¿Lo aplicamos a tu caso?</h2>
+            <p>Revisamos el alcance contigo y te decimos qué haría falta, sin compromiso.</p>
+            <a class="btn btn--primary" routerLink="/contacto">Pedir presupuesto</a>
+            <a class="btn btn--line" href="tel:+34682047802">Llamar al 682 04 78 02</a>
           </aside>
         </div>
-      </section>
+      </article>
 
-      <section class="section section-accent">
-        <div class="site-container split-head">
-          <div>
-            <span class="eyebrow">Relacionados</span>
-            <h2>Más contenido conectado con instalaciones y cuadros eléctricos.</h2>
+      <section class="section section--tint">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="kicker">Relacionados</p>
+            <h2>Más guías sobre instalaciones y cuadros</h2>
           </div>
-        </div>
-        <div class="site-container card-grid card-grid--three">
-          <article class="surface-card article-card" *ngFor="let item of related">
-            <span class="chip chip-soft">{{ item.category }}</span>
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.summary }}</p>
-            <a class="text-link" [routerLink]="item.path">Leer artículo</a>
-          </article>
+          <div class="post-grid">
+            <article class="post" *ngFor="let item of related">
+              <p class="meta">{{ item.category }}</p>
+              <h3><a [routerLink]="item.path">{{ item.title }}</a></h3>
+              <p>{{ item.summary }}</p>
+            </article>
+          </div>
         </div>
       </section>
     </ng-container>
 
     <ng-template #articleNotFound>
-      <section class="section">
-        <div class="site-container surface-card">
-          <span class="eyebrow">Artículo no encontrado</span>
-          <h1>Esta URL no corresponde a un artículo disponible.</h1>
-          <p class="lead">
-            Puedes volver al blog o revisar nuestros servicios principales para seguir explorando.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" routerLink="/blog">Volver al blog</a>
-            <a class="button button-secondary" routerLink="/servicios">Ver servicios</a>
+      <section class="page-hero">
+        <div class="wrap page-hero__copy">
+          <h1>El artículo no está disponible</h1>
+          <p class="lead">Vuelve al blog o revisa nuestros servicios.</p>
+          <div class="actions">
+            <a class="btn btn--primary" routerLink="/blog">Volver al blog</a>
+            <a class="btn btn--line" routerLink="/servicios">Ver servicios</a>
           </div>
         </div>
       </section>
@@ -219,6 +216,10 @@ export class ArticlePageComponent implements OnInit {
     this.article = article;
     this.related = legacyBlogPosts
       .filter((post) => post.slug !== article.slug)
+      .sort(
+        (a, b) =>
+          Number(b.category === article.category) - Number(a.category === article.category)
+      )
       .slice(0, 3)
       .map((post) => ({
         title: post.title,

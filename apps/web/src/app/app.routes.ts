@@ -24,6 +24,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: "servicios/:slug/:zona",
+        loadComponent: () =>
+          import("./site/pages/local-landing-page.component").then(
+            (m) => m.LocalLandingPageComponent
+          ),
+      },
+      {
         path: "empresa",
         loadComponent: () =>
           import("./site/pages/info-page.component").then((m) => m.InfoPageComponent),
