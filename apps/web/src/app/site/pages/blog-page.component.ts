@@ -117,8 +117,8 @@ export class BlogPageComponent implements OnInit {
       docs.forEach((doc: any) => {
         const data = typeof doc.data === "function" ? doc.data() : doc;
         const slug = String(data.slug ?? "");
-        if (!slug) {
-          return;
+        if (!slug || merged.has(slug)) {
+          return; // el contenido local manda sobre el de la API
         }
 
         merged.set(slug, {
