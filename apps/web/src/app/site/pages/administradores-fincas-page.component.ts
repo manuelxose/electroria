@@ -64,7 +64,7 @@ const checklist = [
 
 const improvements = [
   { title: "Alumbrado LED con detectores", description: "Menos consumo en escaleras y garaje, y menos fundidos que reponer." },
-  { title: "Recarga de coche eléctrico en el garaje", description: "Preinstalación comunitaria o puntos individuales, sin comprometer la instalación común.", path: "/blog/punto-de-recarga-vehiculo-electrico-en-casa-garaje-comunitario" },
+  { title: "Recarga de coche eléctrico en el garaje", description: "Preinstalación comunitaria o puntos individuales, sin comprometer la instalación común.", path: "/punto-de-recarga" },
   { title: "Renovación de cuadros antiguos", description: "Cuadros a medida con protecciones actuales y circuitos identificados.", path: "/servicios/cuadros-electricos" },
 ];
 

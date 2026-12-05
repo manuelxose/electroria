@@ -88,7 +88,7 @@ export const article: EditorialArticle = {
 <li><strong>Instalación.</strong> Se tiende la línea por zonas comunes con canalización adecuada, respetando las condiciones de seguridad y de protección contra incendios del garaje.</li>
 <li><strong>Legalización.</strong> El instalador emite el certificado y gestiona el registro, como en cualquier modificación de la instalación.</li>
 </ol>
-<p>Cuando se trata de varias plazas, o de instalar la infraestructura de recarga para todo el garaje, la decisión suele pasar por la junta de propietarios, y compensa estudiar una solución conjunta: una única línea principal con derivaciones para cada plaza resulta más ordenada y más barata que muchas instalaciones independientes. Los administradores de fincas que quieran ordenar este tema pueden consultarnos sobre el <a href="/servicios/mantenimiento-preventivo">mantenimiento y la adecuación de instalaciones comunes</a>.</p>
+<p>Cuando se trata de varias plazas, o de instalar la infraestructura de recarga para todo el garaje, la decisión suele pasar por la junta de propietarios, y compensa estudiar una solución conjunta: una única línea principal con derivaciones para cada plaza resulta más ordenada y más barata que muchas instalaciones independientes. Los administradores de fincas que quieran ordenar este tema pueden consultar nuestros <a href="/administradores-de-fincas">planes para comunidades</a>.</p>
 
 <h2>Conexión con la vivienda: contador propio o compartido</h2>
 <p>Una duda frecuente es si conviene un contador independiente para el vehículo. La respuesta depende de tu situación:</p>
@@ -161,6 +161,6 @@ export const article: EditorialArticle = {
 
 <h2>Conclusión</h2>
 <p>Cargar el coche eléctrico en casa es cómodo y económico si la instalación se plantea bien: circuito exclusivo, protecciones propias, cargador de modo 3, potencia bien dimensionada y legalización. En un garaje de comunidad, el derecho a instalarlo en una plaza individual existe y el trámite principal es comunicarlo, pero la ejecución debe respetar la seguridad de las zonas comunes. Lo caro no es el cargador, sino la obra mal planteada.</p>
-<p>Si quieres instalar un punto de recarga en una vivienda o garaje en Vigo, Pontevedra o el resto de Galicia, podemos visitarte, revisar la instalación y darte un presupuesto desglosado. <a href="/contacto">Pide presupuesto sin compromiso</a> o consulta nuestro servicio de <a href="/servicios/instalaciones-electricas/vigo">instalaciones eléctricas</a>.</p>
+<p>Si quieres instalar un punto de recarga en una vivienda o garaje en Vigo, Pontevedra o el resto de Galicia, podemos visitarte, revisar la instalación y darte un presupuesto desglosado. Consulta los <a href="/punto-de-recarga">precios de instalación de punto de recarga</a>, <a href="/contacto">Pide presupuesto sin compromiso</a> o consulta nuestro servicio de <a href="/servicios/instalaciones-electricas/vigo">instalaciones eléctricas</a>.</p>
 `,
 };

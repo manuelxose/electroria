@@ -131,6 +131,7 @@ const faqs = [
 
           <p *ngIf="seleccion().includes('coche')" style="font-size: 0.875rem">
             Con coche eléctrico, carga de noche: en la tarifa 2.0TD puedes contratar más potencia en valle, que es más barata.
+            <a class="link" routerLink="/punto-de-recarga">Ver precios del punto de recarga</a>.
           </p>
           <p style="font-size: 0.875rem">
             Estimación orientativa con consumos típicos. Para una cifra exacta revisamos tu curva de consumo y tu instalación.

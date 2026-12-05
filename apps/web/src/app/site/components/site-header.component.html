@@ -17,6 +17,7 @@
         <div class="nav-dd__panel">
           <a *ngFor="let service of serviceLinks" [routerLink]="service.seo.path">{{ service.shortName }}</a>
           <a routerLink="/boletin-electrico">Boletín eléctrico (precio cerrado)</a>
+          <a routerLink="/punto-de-recarga">Punto de recarga (precios)</a>
           <a routerLink="/calculadora-potencia">Calculadora de potencia</a>
           <a routerLink="/administradores-de-fincas">Administradores de fincas</a>
           <a class="nav-dd__all" routerLink="/servicios">Ver todos los servicios</a>
