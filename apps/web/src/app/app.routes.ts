@@ -103,6 +103,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: "punto-de-recarga",
+        loadComponent: () =>
+          import("./site/pages/punto-recarga-page.component").then((m) => m.PuntoRecargaPageComponent),
+      },
+      {
         path: "aviso-legal",
         loadComponent: () =>
           import("./site/pages/info-page.component").then((m) => m.InfoPageComponent),

@@ -188,6 +188,7 @@ export const footerLinks: NavEntry[] = [
   { label: "Cobertura", path: "/zonas" },
   { label: "Blog", path: "/blog" },
   { label: "Boletín eléctrico (CIE)", path: "/boletin-electrico" },
+  { label: "Punto de recarga", path: "/punto-de-recarga" },
   { label: "Calculadora de potencia", path: "/calculadora-potencia" },
   { label: "Administradores de fincas", path: "/administradores-de-fincas" },
   { label: "Contacto", path: "/contacto" },
@@ -1645,6 +1646,7 @@ export const contactServiceOptions = [
   "Emergencias 24/7",
   "Boletín eléctrico (CIE)",
   "Cambio de potencia",
+  "Punto de recarga",
   "No lo tengo claro todavía",
 ];
 
@@ -1896,6 +1898,7 @@ export const publicStaticPaths = [
   "/boletin-electrico",
   "/calculadora-potencia",
   "/administradores-de-fincas",
+  "/punto-de-recarga",
   "/aviso-legal",
   "/privacidad",
   "/cookies",
