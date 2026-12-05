@@ -139,7 +139,8 @@ const faqs = [
           <h2>¿Necesitas boletín?</h2>
           <p>
             Si dudas, lee nuestra
-            <a class="link" routerLink="/blog/boletin-electrico-cie-que-es-cuando-hace-falta">guía del boletín eléctrico</a>
+            <a class="link" routerLink="/blog/boletin-electrico-cie-que-es-cuando-hace-falta">guía del boletín eléctrico</a>,
+            haz el <a class="link" routerLink="/necesito-boletin-electrico">test de un minuto</a>
             o pregúntanos.
           </p>
         </div>
