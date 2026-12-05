@@ -155,6 +155,7 @@ export const article: EditorialArticle = {
 
 <h2>En resumen</h2>
 <p>La potencia contratada es el coste fijo que pagas por poder usar muchos aparatos a la vez. Ajustarla bien exige mirar tus consumos reales, entender los periodos de la tarifa y comprobar qué admite la instalación. Bajarla puede ahorrar si nunca usas lo que pagas, y subirla es necesario cuando hay disparos o nuevos consumos, siempre que la instalación lo permita. Y recuerda que otras medidas, como desplazar consumos a las horas valle o renovar los aparatos que más gastan, completan el ahorro.</p>
+<p>Para hacer una primera estimación en un minuto, usa nuestra <a href="/calculadora-potencia">calculadora de potencia contratada</a>.</p>
 <p>Si quieres que analicemos tu consumo y la instalación para decirte qué potencia te conviene, <a href="/contacto">pide presupuesto</a> o consulta nuestra página de <a href="/servicios/eficiencia-energetica/pontevedra">eficiencia energética</a>.</p>
 `,
 };
