@@ -129,7 +129,7 @@ export const article: EditorialArticle = {
 <li><strong>Archivar los informes</strong> junto a la documentación de la finca, de modo que el siguiente administrador herede la información.</li>
 <li><strong>Priorizar con criterio.</strong> No todo lo recomendable hay que hacerlo ya; se ordena por riesgo y por coste, y se reparte en el tiempo.</li>
 </ul>
-<p>Si gestionas varias fincas, agrupar las visitas en una misma ruta reduce desplazamientos y permite ofrecer mejores condiciones. Es una condición que podemos ofrecer a administradores que gestionan varias fincas en Galicia.</p>
+<p>Si gestionas varias fincas, agrupar las visitas en una misma ruta reduce desplazamientos y permite ofrecer mejores condiciones. Es una condición que podemos ofrecer a administradores que gestionan varias fincas en Galicia: consulta nuestros <a href="/administradores-de-fincas">planes de mantenimiento para administradores de fincas</a>.</p>
 
 <h2>Cómo organizarlo en un local o una oficina</h2>
 <p>En un negocio, el reto es no interrumpir la actividad. Conviene:</p>
@@ -178,6 +178,6 @@ export const article: EditorialArticle = {
 
 <h2>En resumen</h2>
 <p>El mantenimiento eléctrico preventivo cambia el modelo de «arreglar cuando falla» por el de «prever y planificar». Una visita periódica con revisión de cuadros, mediciones, termografía en los puntos clave e informe priorizado reduce averías, mejora la seguridad y permite decidir con datos. En comunidades y locales, lo que más ayuda es tenerlo en el presupuesto anual, acordar frecuencia y alcance y archivar los informes.</p>
-<p>Si gestionas una comunidad o un negocio en Vigo, Pontevedra, A Coruña o el resto de Galicia, podemos proponerte un plan de mantenimiento a tu medida. <a href="/contacto">Pide presupuesto sin compromiso</a> o consulta nuestro servicio de <a href="/servicios/mantenimiento-preventivo">mantenimiento preventivo</a>.</p>
+<p>Si gestionas una comunidad o un negocio en Vigo, Pontevedra, A Coruña o el resto de Galicia, podemos proponerte un plan de mantenimiento a tu medida. Si eres administrador, mira los <a href="/administradores-de-fincas">planes para comunidades</a>, <a href="/contacto">Pide presupuesto sin compromiso</a> o consulta nuestro servicio de <a href="/servicios/mantenimiento-preventivo">mantenimiento preventivo</a>.</p>
 `,
 };

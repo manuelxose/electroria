@@ -189,6 +189,7 @@ export const footerLinks: NavEntry[] = [
   { label: "Blog", path: "/blog" },
   { label: "Boletín eléctrico (CIE)", path: "/boletin-electrico" },
   { label: "Calculadora de potencia", path: "/calculadora-potencia" },
+  { label: "Administradores de fincas", path: "/administradores-de-fincas" },
   { label: "Contacto", path: "/contacto" },
 ];
 
@@ -1894,6 +1895,7 @@ export const publicStaticPaths = [
   "/contacto",
   "/boletin-electrico",
   "/calculadora-potencia",
+  "/administradores-de-fincas",
   "/aviso-legal",
   "/privacidad",
   "/cookies",
