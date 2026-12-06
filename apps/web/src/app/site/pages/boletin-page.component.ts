@@ -128,6 +128,7 @@ const faqs = [
         </div>
         <p style="margin-top: 24px">
           Precio para instalaciones que ya cumplen el reglamento. La adecuación, si hace falta, se presupuesta aparte y solo se hace si la apruebas.
+          ¿Dudas de cómo está? Empieza por una <a class="link" routerLink="/revision-instalacion-electrica-vivienda">revisión de vivienda antigua</a>.
         </p>
       </div>
     </section>

@@ -128,6 +128,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: "revision-instalacion-electrica-vivienda",
+        loadComponent: () =>
+          import("./site/pages/revision-vivienda-page.component").then((m) => m.RevisionViviendaPageComponent),
+      },
+      {
         path: "punto-de-recarga",
         loadComponent: () =>
           import("./site/pages/punto-recarga-page.component").then((m) => m.PuntoRecargaPageComponent),

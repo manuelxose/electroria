@@ -6,6 +6,7 @@ import {
   calcularConsumo,
   calcularLed,
   evaluarBoletin,
+  evaluarSenales,
 } from "../apps/web/src/app/site/content/calculadoras.ts";
 
 const casa = (cantidades: Record<string, number>, extra: Partial<EntradaPotencia> = {}): EntradaPotencia => ({
@@ -93,5 +94,11 @@ assert.ok(Math.abs(led.escalera.despuesKwh - 73) < 1e-9);
 assert.ok(Math.abs(led.ahorroEur - 511 * 0.2) < 1e-9);
 assert.equal(led.amortizacionAnios, null);
 assert.ok(Math.abs((calcularLed({ plantas: 5, puntosPorPlanta: 2, wEscalera: 40, horasEscalera: 4, puntosGaraje: 0, wGaraje: 72, horasGaraje: 12, detectores: true, precioKwh: 0.2, coste: 1022 }).amortizacionAnios ?? 0) - 10) < 1e-9);
+
+// Señales de instalación antigua.
+assert.deepEqual(evaluarSenales([]), { nivel: "sin-senales", graves: 0, total: 0 });
+assert.deepEqual(evaluarSenales(["edad", "saltos"]), { nivel: "recomendable", graves: 0, total: 2 });
+assert.equal(evaluarSenales(["edad", "tierra", "desconocida"]).nivel, "urgente");
+assert.equal(evaluarSenales(["edad", "tierra", "desconocida"]).total, 2);
 
 console.log("check-calculadoras: OK");
