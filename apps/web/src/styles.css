@@ -2031,3 +2031,826 @@ ol {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ==========================================================================
+   Calculadoras
+   Entradas a la izquierda, resultado fijo a la derecha. El medidor es el
+   único elemento con riqueza; el resto usa papel, tinta y la etiqueta de cable.
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tool {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.tool__main {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.tool__aside {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.tool__aside h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.tool__aside p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.tool-card {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.tool-card h2 {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.tool-group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tool-group legend,
+.tool-group__title {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.tool-row {
+  display: grid;
+  gap: 16px;
+}
+
+.tool-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.tool-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+/* Unidad dentro del campo: "€/kWh", "km" */
+.input-unit {
+  position: relative;
+}
+
+.input-unit .input {
+  padding-right: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-unit span {
+  position: absolute;
+  inset: 0 14px 0 auto;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* Opciones de aparatos: casilla oculta, el bloque entero es la etiqueta */
+.opt-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opt:hover {
+  border-color: var(--ink-3);
+}
+
+.opt:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.45);
+}
+
+/* Seleccionado: la misma marca ámbar inferior que la etiqueta de cable */
+.opt.is-on {
+  background: var(--raised);
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+.opt.is-on:has(input:focus-visible) {
+  box-shadow: inset 0 -3px 0 var(--amber), 0 0 0 3px rgba(242, 169, 0, 0.45);
+}
+
+.opt--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.opt--fixed {
+  cursor: default;
+  background: transparent;
+  border-style: dashed;
+}
+
+.opt--fixed:hover {
+  border-color: var(--line-strong);
+}
+
+.opt .icon {
+  display: flex;
+  color: var(--ink-3);
+}
+
+.opt.is-on .icon {
+  color: var(--ink);
+}
+
+.opt__name {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.opt__kw {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.opt-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 0 4px;
+}
+
+/* Cantidad */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepper button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper button:focus-visible,
+.seg label:has(input:focus-visible) {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.45);
+}
+
+.stepper output {
+  min-width: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper .icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Control segmentado */
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--raised);
+  border-radius: var(--r-md);
+}
+
+.seg label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seg label.is-on {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.seg--block {
+  display: grid;
+}
+
+/* Precios avanzados plegables */
+.tool-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tool-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-details summary span {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.tool-details[open] summary {
+  margin-bottom: 12px;
+}
+
+/* Cifras clave */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+
+.figure {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.figure span {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.figure strong {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure .tag {
+  justify-self: start;
+}
+
+/* Medidor de carga frente a potencia contratada */
+.meter {
+  display: grid;
+  gap: 8px;
+}
+
+.meter__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+.meter__label span:last-child {
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__flags {
+  position: relative;
+  z-index: 2;
+  height: 56px;
+}
+
+.meter__flag {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.meter__flag--start {
+  transform: none;
+}
+
+.meter__flag--end {
+  transform: translateX(-100%);
+}
+
+.meter__flag--rec {
+  top: 0;
+}
+
+.meter__flag--now {
+  top: 30px;
+}
+
+.meter__flag .tag {
+  height: 22px;
+}
+
+.meter__flag--now .tag {
+  box-shadow: none;
+}
+
+.meter__track {
+  position: relative;
+  height: 40px;
+  background: var(--raised);
+  border-radius: 8px;
+}
+
+.meter__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.meter__seg {
+  flex: none;
+  height: 100%;
+  background: var(--ink);
+  border-right: 2px solid var(--raised);
+}
+
+.meter__seg:nth-child(2n) {
+  background: var(--ink-2);
+}
+
+.meter__seg:first-child {
+  background: var(--ink-3);
+}
+
+.meter__seg:last-child {
+  border-right: 0;
+}
+
+/* Lo que pasa de la potencia contratada: aquí salta el limitador */
+.meter__over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(-45deg, rgba(200, 30, 30, 0.85) 0 6px, rgba(200, 30, 30, 0.6) 6px 12px);
+  border-radius: 0 8px 8px 0;
+}
+
+.meter__mark {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.meter__mark--rec {
+  top: -34px;
+  background: var(--amber);
+}
+
+.meter__mark--now {
+  top: -4px;
+}
+
+.meter__scale {
+  position: relative;
+  height: 28px;
+}
+
+.meter__tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 6px;
+  background: var(--line-strong);
+}
+
+.meter__tick span {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter__tick.is-mid span {
+  display: none;
+}
+
+.meter__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.meter__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meter__legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.meter__legend .is-over {
+  background: var(--bad);
+}
+
+.meter__legend .is-rec {
+  background: var(--amber);
+}
+
+/* Coste anual y comparativas: filas con barra fina */
+.bars {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+
+.bar__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.bar__track {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: var(--raised);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar__track i {
+  display: block;
+  height: 100%;
+  background: var(--ink-3);
+  border-radius: 4px;
+}
+
+.bar.is-key .bar__track i {
+  background: var(--amber);
+}
+
+.bar.is-key .bar__label {
+  font-weight: 500;
+}
+
+/* Tabla de consumo por aparato */
+.usage {
+  display: grid;
+  gap: 8px;
+}
+
+.usage__row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 128px;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.usage__row.is-off {
+  background: transparent;
+  border-style: dashed;
+}
+
+.usage__row.is-off .usage__name {
+  color: var(--ink-3);
+}
+
+.usage__row .icon {
+  display: flex;
+  color: var(--ink-3);
+}
+
+.usage__name {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.usage__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage__row .input-unit .input {
+  min-height: 40px;
+  padding: 8px 52px 8px 12px;
+}
+
+.usage__row .input-unit span {
+  inset: 0 10px 0 auto;
+  font-size: 0.75rem;
+}
+
+/* Documento del resultado del test de boletín */
+.verdict-doc {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.verdict-doc__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.verdict-doc h2 {
+  font-size: 1.75rem;
+}
+
+.verdict-doc .tag {
+  justify-self: start;
+}
+
+.verdict-doc[data-nivel="si"] .tag {
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+.verdict-doc[data-nivel="no"] .tag {
+  box-shadow: inset 0 -3px 0 var(--ok);
+}
+
+/* Resumen fijo en móvil mientras se marcan opciones */
+.peek {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+.peek__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.peek__row strong {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.peek__bar {
+  position: relative;
+  height: 8px;
+  background: var(--raised);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.peek__bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+.peek__bar i.is-over {
+  background: var(--bad);
+}
+
+.peek__bar b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--amber);
+}
+
+.peek a {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+/* Herramientas: índice */
+.tools-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.tool-link {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.tool-link:hover {
+  border-color: var(--ink-3);
+}
+
+.tool-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.45);
+}
+
+.tool-link .icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+  background: var(--raised);
+  border-radius: var(--r-md);
+}
+
+.tool-link h2 {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.tool-link p {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.tool-link .tag {
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .opt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meter__tick.is-mid span {
+    display: block;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 32px;
+  }
+
+  .tool__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .peek {
+    display: none;
+  }
+}
+

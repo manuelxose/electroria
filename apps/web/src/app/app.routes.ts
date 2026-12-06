@@ -89,6 +89,31 @@ export const routes: Routes = [
           import("./site/pages/boletin-page.component").then((m) => m.BoletinPageComponent),
       },
       {
+        path: "herramientas",
+        loadComponent: () =>
+          import("./site/pages/herramientas-page.component").then((m) => m.HerramientasPageComponent),
+      },
+      {
+        path: "calculadora-consumo-electrodomesticos",
+        loadComponent: () =>
+          import("./site/pages/calculadora-consumo-page.component").then((m) => m.CalculadoraConsumoPageComponent),
+      },
+      {
+        path: "calculadora-carga-coche-electrico",
+        loadComponent: () =>
+          import("./site/pages/calculadora-carga-coche-page.component").then((m) => m.CalculadoraCargaCochePageComponent),
+      },
+      {
+        path: "necesito-boletin-electrico",
+        loadComponent: () =>
+          import("./site/pages/necesito-boletin-page.component").then((m) => m.NecesitoBoletinPageComponent),
+      },
+      {
+        path: "calculadora-ahorro-led-comunidad",
+        loadComponent: () =>
+          import("./site/pages/calculadora-led-page.component").then((m) => m.CalculadoraLedPageComponent),
+      },
+      {
         path: "calculadora-potencia",
         loadComponent: () =>
           import("./site/pages/calculadora-potencia-page.component").then(

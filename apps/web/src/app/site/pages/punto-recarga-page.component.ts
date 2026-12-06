@@ -168,6 +168,7 @@ const faqs = [
           <h2>¿Te dará la potencia?</h2>
           <p>Comprueba en un minuto si tu potencia contratada aguanta el cargador junto al resto de la casa.</p>
           <a class="link" routerLink="/calculadora-potencia">Usar la calculadora de potencia</a>
+          <a class="link" routerLink="/calculadora-carga-coche-electrico">Cuánto cuesta cargar en casa</a>
         </div>
         <div class="panel stack">
           <h2>¿Administras un garaje?</h2>
