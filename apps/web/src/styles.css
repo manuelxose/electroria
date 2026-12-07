@@ -2854,3 +2854,31 @@ ol {
   }
 }
 
+
+/* Informe de revisión: filas con la prioridad como etiqueta de cable */
+.report-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-list li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+}
+
+.report-list .tag {
+  justify-self: start;
+}
+
+.report-list [data-prioridad="Urgente"] .tag {
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+.report-list [data-prioridad="Mejora"] .tag {
+  box-shadow: inset 0 -3px 0 var(--ok);
+}

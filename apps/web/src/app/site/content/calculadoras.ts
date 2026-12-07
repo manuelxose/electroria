@@ -274,3 +274,32 @@ export function calcularLed(e: EntradaLed): ResultadoLed {
     amortizacionAnios: coste > 0 && ahorroEur > 0 ? coste / ahorroEur : null,
   };
 }
+
+// ── Señales de instalación antigua ──────────────────────────────────
+
+export interface SenalInstalacion {
+  id: string;
+  label: string;
+  /** Riesgo de incendio o descarga: no esperar. */
+  grave: boolean;
+}
+
+export const senalesInstalacion: SenalInstalacion[] = [
+  { id: "fusibles", label: "Cuadro con fusibles de rosca o sin diferencial", grave: true },
+  { id: "tierra", label: "Enchufes sin toma de tierra, de dos agujeros sin patillas laterales", grave: true },
+  { id: "cables", label: "Cables forrados de tela o de goma que se cuartea", grave: true },
+  { id: "calor", label: "Enchufes o interruptores que se calientan, chispean o huelen a quemado", grave: true },
+  { id: "saltos", label: "El diferencial o los automáticos saltan a menudo", grave: false },
+  { id: "edad", label: "La instalación tiene más de 25 años y nunca se ha revisado", grave: false },
+  { id: "regletas", label: "Vives con regletas y ladrones porque faltan enchufes", grave: false },
+  { id: "tramite", label: "Vas a comprar, vender, alquilar o reformar", grave: false },
+];
+
+export type NivelRevision = "urgente" | "recomendable" | "sin-senales";
+
+export function evaluarSenales(marcadas: string[]): { nivel: NivelRevision; graves: number; total: number } {
+  const elegidas = senalesInstalacion.filter((s) => marcadas.includes(s.id));
+  const graves = elegidas.filter((s) => s.grave).length;
+  const nivel: NivelRevision = graves ? "urgente" : elegidas.length ? "recomendable" : "sin-senales";
+  return { nivel, graves, total: elegidas.length };
+}
