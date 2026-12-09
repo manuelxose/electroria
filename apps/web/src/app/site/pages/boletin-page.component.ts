@@ -1,16 +1,25 @@
-import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
-import { RouterModule } from "@angular/router";
+import { CommonModule, DOCUMENT, isPlatformBrowser } from "@angular/common";
+import { AfterViewInit, Component, Inject, OnInit, PLATFORM_ID } from "@angular/core";
+import { ActivatedRoute, RouterModule } from "@angular/router";
+import { BoletinTier } from "src/app/domain/repositories/booking.repository";
+import {
+  BoletinBookingFormComponent,
+  BookingTierOption,
+} from "../components/boletin-booking-form.component";
 import { BreadcrumbsComponent } from "../components/breadcrumbs.component";
-import { ContactFormComponent } from "../components/contact-form.component";
 import { buildBreadcrumbItems, SITE_PHONE_LABEL, SITE_WHATSAPP } from "../content/site-content";
+import { AnalyticsService } from "../services/analytics.service";
 import { SeoService } from "../services/seo.service";
 
 const PATH = "/boletin-electrico";
 
 // Precios orientativos de mercado: Electroria debe confirmarlos antes de publicar.
-const tiers = [
+// La señal debe coincidir con BOLETIN_DEPOSIT_CENTS de la API.
+const DEPOSIT_EUR = 30;
+
+const tiers: Array<BookingTierOption & { forWhat: string; includes: string[] }> = [
   {
+    id: "vivienda",
     name: "Vivienda sin obras",
     price: 120,
     forWhat: "Alta de suministro, cambio de titular, alquiler o venta.",
@@ -22,6 +31,7 @@ const tiers = [
     ],
   },
   {
+    id: "potencia",
     name: "Aumento de potencia",
     price: 150,
     forWhat: "Cuando la potencia que quieres supera la que admite tu boletín actual.",
@@ -33,6 +43,7 @@ const tiers = [
     ],
   },
   {
+    id: "local",
     name: "Local comercial",
     price: 190,
     forWhat: "Apertura de negocio o cambio de actividad, sin proyecto.",
@@ -46,7 +57,7 @@ const tiers = [
 ];
 
 const steps = [
-  { title: "Pides cita", description: "Por el formulario o por teléfono. Te preguntamos el tipo de inmueble y para qué necesitas el boletín." },
+  { title: "Reservas online", description: `Eliges tipo de boletín, fecha y franja, y pagas ${DEPOSIT_EUR} € de señal que se descuentan del precio final. Te llamamos para confirmar la visita.` },
   { title: "Revisamos la instalación", description: "Visita con mediciones reales. Si algo no cumple, te lo explicamos y te damos presupuesto antes de tocar nada." },
   { title: "Emitimos y registramos", description: "Con la instalación conforme, firmamos el certificado y lo registramos ante la Xunta." },
   { title: "Te enviamos la documentación", description: "Recibes el CIE listo para la distribuidora o la comercializadora." },
@@ -61,6 +72,11 @@ const whenNeeded = [
 ];
 
 const faqs = [
+  {
+    question: `¿Para qué es la señal de ${DEPOSIT_EUR} €?`,
+    // Política de cancelación: Electroria debe confirmarla antes de publicar.
+    answer: `Reserva tu visita y se descuenta del precio final del boletín. Si necesitas cambiar o cancelar la cita, avísanos con al menos 24 horas de antelación y te devolvemos la señal o la movemos a otra fecha.`,
+  },
   {
     question: "¿Qué incluye el precio cerrado?",
     answer: "La revisión, las mediciones, la emisión del certificado y su registro cuando la instalación ya cumple. Si hay que adecuar algo, lo presupuestamos aparte y no se hace sin tu aprobación.",
@@ -86,7 +102,7 @@ const faqs = [
 @Component({
   selector: "app-boletin-page",
   standalone: true,
-  imports: [CommonModule, RouterModule, BreadcrumbsComponent, ContactFormComponent],
+  imports: [CommonModule, RouterModule, BreadcrumbsComponent, BoletinBookingFormComponent],
   template: `
     <app-breadcrumbs [items]="[{ label: 'Boletín eléctrico' }]"></app-breadcrumbs>
 
@@ -99,7 +115,7 @@ const faqs = [
           Sabes lo que pagas antes de empezar, y si hay que corregir algo te lo presupuestamos aparte.
         </p>
         <div class="actions">
-          <a class="btn btn--primary" href="#reservar">Pedir cita</a>
+          <a class="btn btn--primary" href="/boletin-electrico#reservar">Reservar cita online</a>
           <a class="btn btn--line" href="tel:+34682047802">Llamar al {{ phoneLabel }}</a>
         </div>
       </div>
@@ -123,7 +139,7 @@ const faqs = [
             <ul class="checklist">
               <li *ngFor="let item of tier.includes">{{ item }}</li>
             </ul>
-            <a class="btn btn--line" href="#reservar">Pedir cita</a>
+            <a class="btn btn--line" href="/boletin-electrico#reservar" (click)="selectedTier = tier.id">Reservar {{ tier.name.toLowerCase() }}</a>
           </article>
         </div>
         <p style="margin-top: 24px">
@@ -185,17 +201,39 @@ const faqs = [
     <section class="section section--ink on-dark" id="reservar">
       <div class="wrap form-grid">
         <div class="stack">
-          <p class="kicker">Cita</p>
+          <p class="kicker">Reserva</p>
           <h2 style="font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); letter-spacing: -0.02em">
-            Pide cita para tu boletín
+            Reserva la visita para tu boletín
           </h2>
-          <p>Te llamamos para concretar la visita en menos de 24 horas laborables.</p>
+          <p>
+            Elige tipo, fecha y franja, y paga {{ depositEur }} € de señal: se descuentan del precio final.
+            Te llamamos en menos de 24 horas laborables para confirmar la visita.
+          </p>
+          <p>¿Prefieres no pagar online? Llámanos o escríbenos por WhatsApp y te damos cita igual.</p>
           <p>
             ¿Vas a cambiar de potencia? Calcula antes cuánta necesitas con nuestra
             <a class="link" routerLink="/calculadora-potencia">calculadora de potencia</a>.
           </p>
         </div>
-        <app-contact-form variant="compact" service="Boletín eléctrico (CIE)"></app-contact-form>
+        <div>
+          <div *ngIf="bookingStatus === 'ok'" class="alert alert--ok" role="status" tabindex="-1" id="reserva-estado">
+            <h3>Reserva recibida</h3>
+            <p>
+              Gracias. En cuanto se confirme el pago de la señal te llegará un email, y te llamaremos
+              en menos de 24 horas laborables para confirmar la visita.
+            </p>
+          </div>
+          <div *ngIf="bookingStatus === 'cancelada'" class="alert alert--bad" role="status" tabindex="-1" id="reserva-estado">
+            <h3>Pago cancelado</h3>
+            <p>No se ha cobrado nada. Puedes volver a intentarlo cuando quieras.</p>
+          </div>
+          <app-boletin-booking-form
+            *ngIf="bookingStatus !== 'ok'"
+            [tiers]="tiers"
+            [tier]="selectedTier"
+            [depositEur]="depositEur"
+          ></app-boletin-booking-form>
+        </div>
       </div>
     </section>
 
@@ -215,17 +253,46 @@ const faqs = [
     </section>
   `,
 })
-export class BoletinPageComponent implements OnInit {
+export class BoletinPageComponent implements OnInit, AfterViewInit {
   readonly tiers = tiers;
   readonly steps = steps;
   readonly whenNeeded = whenNeeded;
   readonly faqs = faqs;
   readonly phoneLabel = SITE_PHONE_LABEL;
   readonly whatsapp = SITE_WHATSAPP;
+  readonly depositEur = DEPOSIT_EUR;
+  selectedTier: BoletinTier | null = null;
+  /** Set when Stripe Checkout sends the visitor back (?reserva=ok|cancelada). */
+  bookingStatus: "ok" | "cancelada" | null = null;
 
-  constructor(private readonly seo: SeoService) {}
+  constructor(
+    private readonly seo: SeoService,
+    private readonly route: ActivatedRoute,
+    private readonly analytics: AnalyticsService,
+    @Inject(DOCUMENT) private readonly document: Document,
+    @Inject(PLATFORM_ID) private readonly platformId: object
+  ) {}
+
+  ngAfterViewInit(): void {
+    if (!this.bookingStatus || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    // Hydration cancels the browser's own jump to #reservar; bring the result into view and announce it.
+    setTimeout(() => {
+      const status = this.document.getElementById("reserva-estado");
+      status?.scrollIntoView({ block: "center" });
+      status?.focus({ preventScroll: true });
+    });
+  }
 
   ngOnInit(): void {
+    const status = this.route.snapshot.queryParamMap.get("reserva");
+    if (status === "ok" || status === "cancelada") {
+      this.bookingStatus = status;
+      this.analytics.trackEvent(status === "ok" ? "boletin_booking_paid" : "boletin_booking_cancelled");
+    }
+
     const name = "Boletín eléctrico (CIE)";
     const description =
       "Boletín eléctrico en Vigo y Galicia con precio cerrado: revisión, certificado CIE y registro ante la Xunta. Vivienda desde 120 €, aumento de potencia y locales.";

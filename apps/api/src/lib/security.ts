@@ -14,3 +14,12 @@ export function safeCompare(a: string, b: string): boolean {
 
   return crypto.timingSafeEqual(left, right);
 }
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
