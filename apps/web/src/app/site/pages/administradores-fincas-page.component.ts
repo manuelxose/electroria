@@ -114,7 +114,7 @@ const faqs = [
           y prioridad en averías. Un electricista para toda tu cartera.
         </p>
         <div class="actions">
-          <a class="btn btn--primary" href="#propuesta">Pedir propuesta</a>
+          <a class="btn btn--primary" href="/administradores-de-fincas#propuesta">Pedir propuesta</a>
           <a class="btn btn--line" href="tel:+34682047802">Llamar al {{ phoneLabel }}</a>
         </div>
       </div>
@@ -151,7 +151,7 @@ const faqs = [
             <ul class="checklist">
               <li *ngFor="let item of plan.includes">{{ item }}</li>
             </ul>
-            <a class="btn btn--line" href="#propuesta">Pedir propuesta</a>
+            <a class="btn btn--line" href="/administradores-de-fincas#propuesta">Pedir propuesta</a>
           </article>
         </div>
         <p style="margin-top: 24px">

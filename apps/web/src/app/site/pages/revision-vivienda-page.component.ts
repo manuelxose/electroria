@@ -123,8 +123,8 @@ const faqs = [
           lo urgente de lo que puede esperar. En Vigo y Galicia.
         </p>
         <div class="actions">
-          <a class="btn btn--primary" href="#reservar">Pedir revisión</a>
-          <a class="btn btn--line" href="#senales">¿La necesito?</a>
+          <a class="btn btn--primary" href="/revision-instalacion-electrica-vivienda#reservar">Pedir revisión</a>
+          <a class="btn btn--line" href="/revision-instalacion-electrica-vivienda#senales">¿La necesito?</a>
         </div>
       </div>
     </section>
@@ -146,7 +146,7 @@ const faqs = [
             <ul class="checklist">
               <li *ngFor="let item of pack.includes">{{ item }}</li>
             </ul>
-            <a class="btn btn--line" href="#reservar">Pedir esta revisión</a>
+            <a class="btn btn--line" href="/revision-instalacion-electrica-vivienda#reservar">Pedir esta revisión</a>
           </article>
         </div>
       </div>
@@ -182,7 +182,7 @@ const faqs = [
             <p>{{ veredicto().texto }}</p>
           </div>
           <div class="actions">
-            <a class="btn" [class.btn--primary]="resultado().total > 0" [class.btn--line]="resultado().total === 0" href="#reservar">
+            <a class="btn" [class.btn--primary]="resultado().total > 0" [class.btn--line]="resultado().total === 0" href="/revision-instalacion-electrica-vivienda#reservar">
               Pedir revisión
             </a>
           </div>

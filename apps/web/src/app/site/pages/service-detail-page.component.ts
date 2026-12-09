@@ -32,7 +32,7 @@ import { SeoService } from "../services/seo.service";
             <h1>{{ current.name }} en Vigo y Galicia</h1>
             <p class="lead">{{ current.heroIntro }}</p>
             <div class="actions">
-              <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+              <a class="btn btn--primary" [href]="current.seo.path + '#presupuesto'">Pedir presupuesto</a>
               <a class="btn btn--line" href="tel:+34682047802">Llamar al 682 04 78 02</a>
             </div>
           </div>

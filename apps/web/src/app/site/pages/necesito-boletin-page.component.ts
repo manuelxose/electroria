@@ -155,7 +155,7 @@ const faqs = [
               <p *ngIf="!v.tarifa">Tu caso necesita presupuesto a medida.</p>
             </div>
             <div class="actions">
-              <a class="btn" [class.btn--primary]="v.nivel !== 'no'" [class.btn--line]="v.nivel === 'no'" href="#reservar">
+              <a class="btn" [class.btn--primary]="v.nivel !== 'no'" [class.btn--line]="v.nivel === 'no'" href="/necesito-boletin-electrico#reservar">
                 {{ v.nivel === "no" ? "Consultar igualmente" : "Pedir cita para el boletín" }}
               </a>
             </div>

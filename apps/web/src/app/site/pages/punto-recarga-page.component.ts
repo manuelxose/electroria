@@ -103,7 +103,7 @@ const faqs = [
           y legalización incluida.
         </p>
         <div class="actions">
-          <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+          <a class="btn btn--primary" href="/punto-de-recarga#presupuesto">Pedir presupuesto</a>
           <a class="btn btn--wa" [href]="whatsapp" target="_blank" rel="noopener">Enviar fotos por WhatsApp</a>
         </div>
       </div>
@@ -127,7 +127,7 @@ const faqs = [
             <ul class="checklist">
               <li *ngFor="let item of pack.includes">{{ item }}</li>
             </ul>
-            <a class="btn btn--line" href="#presupuesto">Pedir presupuesto</a>
+            <a class="btn btn--line" href="/punto-de-recarga#presupuesto">Pedir presupuesto</a>
           </article>
         </div>
       </div>

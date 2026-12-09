@@ -39,7 +39,7 @@ import { SeoService } from "../services/seo.service";
           <h1>{{ landing.h1 }}</h1>
           <p class="lead">{{ landing.intro[0] }}</p>
           <div class="actions">
-            <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+            <a class="btn btn--primary" [href]="landing.seo.path + '#presupuesto'">Pedir presupuesto</a>
             <a class="btn btn--line" href="tel:+34682047802">Llamar al 682 04 78 02</a>
           </div>
         </div>
