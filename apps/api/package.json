@@ -8,8 +8,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
-    "test": "tsx --test test/stripe-signature.test.ts",
-    "migrate":"tsx src/scripts/migrate.ts",
+    "test": "tsx --test test/email.test.ts test/stripe-signature.test.ts",
+    "migrate": "tsx src/scripts/migrate.ts",
     "seed:blog": "tsx src/scripts/seed-legacy-blog.ts"
   },
   "dependencies": {
