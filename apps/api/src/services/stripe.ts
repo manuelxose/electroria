@@ -36,6 +36,10 @@ export async function createCheckoutSession(input: CheckoutSessionInput): Promis
   const body = new URLSearchParams({
     mode: "payment",
     locale: "es",
+    // La cuenta de Stripe es compartida: la marca se fija por sesión, no en la cuenta.
+    "branding_settings[display_name]": env.ELECTRORIA_SITE_NAME,
+    // Prefijo de la cuenta + "* " + sufijo no puede pasar de 22 caracteres.
+    "payment_intent_data[statement_descriptor_suffix]": "ELECTRORIA",
     customer_email: input.customerEmail,
     client_reference_id: input.bookingId,
     "metadata[booking_id]": input.bookingId,
