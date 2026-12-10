@@ -20,10 +20,11 @@ import { SiteHeaderComponent } from "./site-header.component";
     ConsentBannerComponent,
   ],
   template: `
-    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <!-- preventDefault: with <base href="/"> a bare #hash would load the home page. -->
+    <a class="skip-link" href="#main-content" (click)="$event.preventDefault(); main.focus()">Saltar al contenido</a>
     <app-site-header></app-site-header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1" #main>
       <router-outlet></router-outlet>
     </main>
 

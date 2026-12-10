@@ -15,8 +15,6 @@ import {
   CONTACT_REPOSITORY,
   ContactRepository,
 } from "src/app/domain/repositories/contact.repository";
-import { getPublicRuntimeConfig } from "src/app/infrastructure/runtime/public-runtime-config";
-import { environment } from "src/environments/environment";
 import {
   contactBudgetRanges,
   contactPropertyTypes,
@@ -24,17 +22,7 @@ import {
   contactUrgencyOptions,
 } from "../content/site-content";
 import { AnalyticsService } from "../services/analytics.service";
-
-type TurnstileWindow = Window &
-  typeof globalThis & {
-    turnstile?: {
-      render: (
-        container: string | HTMLElement,
-        options: Record<string, unknown>
-      ) => string;
-      reset: (widgetId?: string) => void;
-    };
-  };
+import { TurnstileService } from "../services/turnstile.service";
 
 @Component({
   selector: "app-contact-form",
@@ -63,13 +51,13 @@ export class ContactFormComponent implements OnInit {
   urgencyOptions = contactUrgencyOptions;
   budgetRanges = contactBudgetRanges;
 
-  private turnstileSiteKey = "";
   private turnstileWidgetId: string | null = null;
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly router: Router,
     private readonly analytics: AnalyticsService,
+    private readonly turnstile: TurnstileService,
     @Inject(DOCUMENT) private readonly document: Document,
     @Inject(PLATFORM_ID) private readonly platformId: object,
     @Inject(CONTACT_REPOSITORY)
@@ -107,21 +95,22 @@ export class ContactFormComponent implements OnInit {
       return;
     }
 
-    const runtime = getPublicRuntimeConfig();
-    this.turnstileEnabled =
-      runtime.turnstileEnabled
-      ?? (environment.turnstileEnabled as boolean | undefined)
-      ?? false;
-    this.turnstileSiteKey =
-      (runtime.turnstileSiteKey ?? environment.turnstileSiteKey ?? "").trim();
-
-    if (!this.turnstileEnabled || !this.turnstileSiteKey) {
+    this.turnstileEnabled = Boolean(this.turnstile.siteKey());
+    if (!this.turnstileEnabled) {
       return;
     }
 
-    this.contactForm.controls["turnstileToken"]?.addValidators(Validators.required);
-    this.contactForm.controls["turnstileToken"]?.updateValueAndValidity({ emitEvent: false });
-    this.ensureTurnstileScript();
+    const tokenControl = this.contactForm.controls["turnstileToken"];
+    tokenControl?.addValidators(Validators.required);
+    tokenControl?.updateValueAndValidity({ emitEvent: false });
+    // Defer until *ngIf has rendered the widget container.
+    setTimeout(() =>
+      this.turnstile.mount(
+        this.turnstileElementId,
+        (token) => tokenControl?.setValue(token),
+        (widgetId) => (this.turnstileWidgetId = widgetId)
+      )
+    );
   }
 
   get f() {
@@ -202,61 +191,8 @@ export class ContactFormComponent implements OnInit {
     }, 100);
   }
 
-  private ensureTurnstileScript(): void {
-    const view = this.document.defaultView as TurnstileWindow | null;
-    if (view?.turnstile) {
-      this.renderTurnstile();
-      return;
-    }
-
-    const existing = this.document.getElementById("cf-turnstile-script");
-    if (existing) {
-      existing.addEventListener("load", () => this.renderTurnstile(), { once: true });
-      return;
-    }
-
-    const script = this.document.createElement("script");
-    script.id = "cf-turnstile-script";
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    script.defer = true;
-    script.addEventListener("load", () => this.renderTurnstile(), { once: true });
-    this.document.body.appendChild(script);
-  }
-
-  private renderTurnstile(): void {
-    if (this.turnstileWidgetId) {
-      return;
-    }
-
-    const container = this.document.getElementById(this.turnstileElementId);
-    const view = this.document.defaultView as TurnstileWindow | null;
-    if (!container || !view?.turnstile || !this.turnstileSiteKey) {
-      return;
-    }
-
-    this.turnstileWidgetId = view.turnstile.render(container, {
-      sitekey: this.turnstileSiteKey,
-      theme: "light",
-      callback: (token: string) => {
-        this.contactForm.controls["turnstileToken"]?.setValue(token);
-      },
-      "expired-callback": () => {
-        this.contactForm.controls["turnstileToken"]?.setValue("");
-      },
-      "error-callback": () => {
-        this.contactForm.controls["turnstileToken"]?.setValue("");
-      },
-    });
-  }
-
   private resetTurnstile(): void {
-    if (!isPlatformBrowser(this.platformId) || !this.turnstileWidgetId) {
-      return;
-    }
-
-    const view = this.document.defaultView as TurnstileWindow | null;
-    view?.turnstile?.reset(this.turnstileWidgetId);
+    this.turnstile.reset(this.turnstileWidgetId);
     this.contactForm.controls["turnstileToken"]?.setValue("");
   }
 }

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { env } from "../../config/env.js";
 import { pool } from "../../db/pool.js";
 import { createRateLimiter, getClientIp, getReferer, getUserAgent } from "../../lib/http.js";
-import { safeCompare } from "../../lib/security.js";
+import { escapeHtml, safeCompare } from "../../lib/security.js";
 import { sendEmail } from "../../services/email.js";
 import { verifyTurnstileToken } from "../../services/turnstile.js";
 
@@ -191,12 +191,3 @@ router.post("/", async (req, res) => {
 });
 
 export default router;
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}

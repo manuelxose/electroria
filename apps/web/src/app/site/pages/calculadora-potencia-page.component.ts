@@ -348,7 +348,7 @@ export class LoadMeterComponent {
 
           <div class="actions">
             <a *ngIf="hayQueSubir(); else revisar" class="btn btn--primary" routerLink="/boletin-electrico">Ver precio del boletín</a>
-            <ng-template #revisar><a class="btn btn--line" href="#asesoramiento">Que lo revise un electricista</a></ng-template>
+            <ng-template #revisar><a class="btn btn--line" href="/calculadora-potencia#asesoramiento">Que lo revise un electricista</a></ng-template>
           </div>
           <p *ngIf="on('coche')">
             ¿Vas a instalar el cargador? Mira los <a class="link" routerLink="/punto-de-recarga">precios del punto de recarga</a>.
