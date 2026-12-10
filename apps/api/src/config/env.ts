@@ -44,11 +44,14 @@ if (!parsed.success) {
   process.exit(1);
 }
 
+// El Postfix del propio VPS acepta correo de 127.0.0.1 sin credenciales.
+const smtpLocal =
+  parsed.data.SMTP_HOST === "127.0.0.1" && !parsed.data.SMTP_USER && !parsed.data.SMTP_PASS;
+
 const smtpEnabled = Boolean(
   parsed.data.SMTP_HOST &&
     parsed.data.SMTP_PORT &&
-    parsed.data.SMTP_USER &&
-    parsed.data.SMTP_PASS &&
+    (smtpLocal || (parsed.data.SMTP_USER && parsed.data.SMTP_PASS)) &&
     parsed.data.SMTP_FROM
 );
 
@@ -62,11 +65,12 @@ if (
   ].some((value) => value !== undefined && value !== null && String(value).trim() !== "") &&
   !smtpEnabled
 ) {
-  console.error("[api] SMTP is partially configured. Define SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and SMTP_FROM together.");
+  console.error("[api] SMTP is partially configured. Define SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and SMTP_FROM together (SMTP_USER and SMTP_PASS can both be empty only with SMTP_HOST=127.0.0.1).");
   process.exit(1);
 }
 
 export const env = {
   ...parsed.data,
   smtpEnabled,
+  smtpLocal,
 };
